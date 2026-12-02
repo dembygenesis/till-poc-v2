@@ -35,6 +35,7 @@ export const FEATURES = {
   change: "Change or short, and Complete waits for enough.",
   completed: "Complete shows the sale, New Order clears the till.",
   themes: "Four palettes and a dark mode.",
+  phone: "The phone layout: one column, the order as a sheet.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -309,6 +310,15 @@ export const VERSIONS: Version[] = [
     what: "A theme panel at the bottom: Sage, Lavender, Ocean, Stone, and a dark mode switch. Each theme is a block of variables; no component changes.",
     why: "This is what v04 paid for. Because every color is a variable, a whole theme is a few lines in one file.",
     check: ["switch palettes: buttons, prices and tabs all follow", "dark mode: every surface still reads, nothing stays white"],
+  },
+  {
+    id: "v30",
+    extends: "v29",
+    add: ["phone"],
+    title: "Phone",
+    what: "Under 768px wide the till is one column, and the order is a sheet that slides up from a bar at the bottom: View order (n) and its total.",
+    why: "Same components, a different arrangement: the layout is CSS, so the phone is a media query, not a second app.",
+    check: ["narrow the window under 768px: one column, the bar at the bottom", "tap the bar: the order slides up; tap again: back to the menu"],
   },
 ];
 

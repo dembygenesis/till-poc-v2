@@ -1,0 +1,48 @@
+/* v30 · the phone layout: one column; the order is a sheet that slides up
+   from a bar at the bottom. Wide screens never see the bar. */
+.till[data-f~="phone"] .phone-order {
+  display: none;
+}
+@media (max-width: 768px) {
+  .till[data-f~="phone"] {
+    grid-template-columns: 1fr;
+  }
+  .till[data-f~="phone"] > .menu {
+    padding: var(--space-4) var(--space-4) 88px;
+  }
+  .till[data-f~="phone"] .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--space-3);
+  }
+  .till[data-f~="phone"] > .order {
+    position: fixed;
+    inset: auto 0 0;
+    height: 85vh;
+    margin: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+    z-index: 6;
+  }
+  .till[data-f~="phone"] > .order[data-open="true"] {
+    transform: translateY(0);
+  }
+  .till[data-f~="phone"] .phone-order {
+    position: fixed;
+    inset: auto var(--space-4) var(--space-4);
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-4);
+    border: none;
+    border-radius: var(--radius-small);
+    background: var(--accent);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 600;
+    z-index: 7;
+    cursor: pointer;
+  }
+  .till[data-f~="phone"] .theme-panel {
+    display: none;
+  }
+}

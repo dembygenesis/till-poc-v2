@@ -26,4 +26,14 @@ describe("lesson 8 · the payoff", () => {
     const declarations = blocks.flatMap((b) => b.split(";").map((d) => d.trim()).filter(Boolean));
     expect(declarations.filter((d) => !d.startsWith("--"))).toEqual([]);
   });
+
+  it("success-v30-on-a-phone-the-order-opens-from-a-button", async () => {
+    renderVersion("v30");
+    const user = userEvent.setup();
+    const order = screen.getByRole("complementary", { name: "Order" });
+    expect(order).toHaveAttribute("data-open", "false");
+    await user.click(screen.getByRole("button", { name: /View order/ }));
+    expect(order).toHaveAttribute("data-open", "true");
+    expect(readFileSync("till/styles/phone.css", "utf8")).toMatch(/@media \(max-width: 768px\)/);
+  });
 });

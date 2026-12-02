@@ -5,6 +5,7 @@ import { Feature, useFeature, useFeatures } from "@/lab/features";
 import { Menu } from "./Menu";
 import { OrderProvider } from "./order";
 import { OrderPanel } from "./OrderPanel";
+import { PhoneOrderButton } from "./PhoneOrderButton";
 import { ThemePanel, type Mode, type Palette } from "./ThemePanel";
 import { TabBar } from "./TabBar";
 import { TopBar } from "./TopBar";
@@ -33,6 +34,7 @@ import "./styles/cash.css";
 import "./styles/change.css";
 import "./styles/completed.css";
 import "./styles/themes.css";
+import "./styles/phone.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -43,6 +45,8 @@ export function Till() {
   const themed = useFeature("themes");
   const [palette, setPalette] = useState<Palette>("sage");
   const [mode, setMode] = useState<Mode>("light");
+  const phone = useFeature("phone");
+  const [orderOpen, setOrderOpen] = useState(false);
   return (
     <main
       className="till"
@@ -61,9 +65,10 @@ export function Till() {
           <section className="menu" aria-label="Menu">
             <Menu />
           </section>
-          <aside className="order" aria-label="Order">
+          <aside className="order" aria-label="Order" data-open={phone ? orderOpen : undefined}>
             {cart ? <OrderPanel /> : "Order"}
           </aside>
+          {phone && <PhoneOrderButton open={orderOpen} onToggle={() => setOrderOpen((o) => !o)} />}
           {themed && <ThemePanel palette={palette} mode={mode} onPalette={setPalette} onMode={setMode} />}
         </OrderProvider>
       ) : (
