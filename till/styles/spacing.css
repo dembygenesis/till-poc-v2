@@ -1,0 +1,12 @@
+/* v06 · one spacing scale. Margins, padding and gaps pick a step. */
+.till[data-f~="spacing"] {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+.till[data-f~="spacing"] > .menu,
+.till[data-f~="spacing"] > .order {
+  padding: var(--space-5);
+}

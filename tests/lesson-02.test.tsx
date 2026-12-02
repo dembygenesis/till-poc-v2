@@ -28,4 +28,10 @@ describe("lesson 2 · the look", () => {
     expect(text).toContain('[data-f~="font"]');
     defines(text, "--font", "--fs-title", "--fs-body", "--fs-small");
   });
+
+  it("success-v06-one-spacing-scale", () => {
+    const text = css("spacing");
+    expect(text).toContain('[data-f~="spacing"]');
+    defines(text, "--space-1", "--space-2", "--space-3", "--space-4", "--space-5");
+  });
 });

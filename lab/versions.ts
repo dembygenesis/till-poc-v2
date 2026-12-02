@@ -11,6 +11,7 @@ export const FEATURES = {
   base: "Browser defaults reset; plain background and padding.",
   color: "The palette as variables: background, three text tones, one accent.",
   font: "One font, three sizes: title, body, small.",
+  spacing: "One spacing scale: 4, 8, 12, 16, 24.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -69,6 +70,15 @@ export const VERSIONS: Version[] = [
     what: "One font for the whole till and three sizes as variables: a title, the body, and small print.",
     why: "Three sizes force a choice for every piece of text, and that choice is the hierarchy. Ten sizes is no hierarchy.",
     check: ["every font-size in the till uses var(--fs-\u2026)", "the heading reads as the title at a glance"],
+  },
+  {
+    id: "v06",
+    extends: "v05",
+    add: ["spacing"],
+    title: "Spacing",
+    what: "A spacing scale of five steps as variables. The boxes' padding now comes from it.",
+    why: "Spacing from a scale lines things up without measuring. A 13px here and a 15px there is how a layout starts to look off.",
+    check: ["no px number for margin, padding or gap outside the scale", "both boxes use var(--space-\u2026)"],
   },
 ];
 
