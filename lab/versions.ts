@@ -29,6 +29,7 @@ export const FEATURES = {
   orderDetails: "Order type, table, customer and rewards email.",
   modifiers: "Tapping an item opens its choices: size, milk, add-ons.",
   required: "A required choice, and the item's live total.",
+  lineMods: "The choices go on the order line and into its price.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -249,6 +250,15 @@ export const VERSIONS: Version[] = [
     what: "Sugar Level is marked Required and starts on its default. The item total updates as choices change; Add stays disabled while a required group is empty.",
     why: "The item total is computed from the choices, like the order total in v19: never a number kept in sync by hand.",
     check: ["Oat Milk and Extra Shot: \u20b1180 becomes \u20b1235", "Sugar Level cannot be left empty"],
+  },
+  {
+    id: "v24",
+    extends: "v23",
+    add: ["lineMods"],
+    title: "Choices on the line",
+    what: "Add to Order now keeps the choices: the line shows what is not the default (Oat Milk (+25)), its price includes them, and the same drink with other choices is its own line.",
+    why: "A line is an item plus its options, so its key is both. Keyed by the item alone, an oat-milk latte would add quantity to a whole-milk one.",
+    check: ["Matcha with Oat Milk, then a plain Matcha: two lines", "the oat line costs \u20b1205", "defaults (Whole Milk, 100%) are not listed"],
   },
 ];
 

@@ -42,4 +42,17 @@ describe("lesson 6 · the modal", () => {
     await user.click(dialog.getByRole("checkbox", { name: /Extra Shot/ }));
     expect(dialog.getByTestId("item-total")).toHaveTextContent("₱235");
   });
+
+  it("success-v24-the-choices-go-on-the-line-and-into-its-price", async () => {
+    const { user, dialog } = await openMatcha("v24");
+    await user.click(dialog.getByRole("radio", { name: /Oat Milk/ }));
+    await user.click(dialog.getByRole("button", { name: "Add to Order" }));
+    await user.click(menu().getByRole("button", { name: /Matcha Latte/ }));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Add to Order" }));
+    const lines = order().getAllByRole("listitem");
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toHaveTextContent("Oat Milk");
+    expect(lines[0]).toHaveTextContent("₱205");
+    expect(lines[1]).toHaveTextContent("₱180");
+  });
 });

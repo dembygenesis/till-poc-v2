@@ -1,7 +1,7 @@
 import { SESSION } from "@/data/session";
 import { Feature, useFeature } from "@/lab/features";
 import { peso } from "./money";
-import { lineName, total, useOrder } from "./order";
+import { lineName, lineNote, linePrice, total, useOrder } from "./order";
 
 // v16 · the cart panel, styled against the mockup's sample order. The lines are
 // fixed: v17 replaces them with what the cashier taps.
@@ -61,22 +61,25 @@ function LiveLines() {
   return (
     <ul className="cart-lines">
       {lines.map((l) => (
-        <li key={l.item.id} className="cart-line">
-          <span className="line-name">{lineName(l.item)}</span>
+        <li key={l.key} className="cart-line">
+          <span>
+            <span className="line-name">{lineName(l.item)}</span>
+            {lineNote(l) && <small className="line-note">{lineNote(l)}</small>}
+          </span>
           {stepper && order ? (
             <span className="line-qty stepper">
-              <button type="button" aria-label={`Less ${lineName(l.item)}`} onClick={() => order.dispatch({ type: "less", id: l.item.id })}>
+              <button type="button" aria-label={`Less ${lineName(l.item)}`} onClick={() => order.dispatch({ type: "less", key: l.key })}>
                 −
               </button>
               {l.qty}
-              <button type="button" aria-label={`More ${lineName(l.item)}`} onClick={() => order.dispatch({ type: "more", id: l.item.id })}>
+              <button type="button" aria-label={`More ${lineName(l.item)}`} onClick={() => order.dispatch({ type: "more", key: l.key })}>
                 +
               </button>
             </span>
           ) : (
             <span className="line-qty">{l.qty}</span>
           )}
-          <span className="line-price">{peso(l.item.price * l.qty)}</span>
+          <span className="line-price">{peso(linePrice(l))}</span>
         </li>
       ))}
     </ul>

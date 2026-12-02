@@ -52,6 +52,7 @@ function matches(t: Tile, f: Filter): boolean {
 
 function MenuItems({ filter }: { filter?: Filter }) {
   const choices = useFeature("modifiers");
+  const keepsChoices = useFeature("lineMods");
   const order = useOrder();
   const [picking, setPicking] = useState<Tile | null>(null);
   const card = useFeature("card");
@@ -69,8 +70,8 @@ function MenuItems({ filter }: { filter?: Filter }) {
           <ModifierModal
             item={picking.item}
             onClose={() => setPicking(null)}
-            onAdd={(item) => {
-              order.dispatch({ type: "add", item });
+            onAdd={(item, options) => {
+              order.dispatch({ type: "add", item, options: keepsChoices ? options : [] });
               setPicking(null);
             }}
           />
