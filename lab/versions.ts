@@ -12,6 +12,7 @@ export const FEATURES = {
   color: "The palette as variables: background, three text tones, one accent.",
   font: "One font, three sizes: title, body, small.",
   spacing: "One spacing scale: 4, 8, 12, 16, 24.",
+  depth: "Rounded corners and the soft raised shadow.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -79,6 +80,15 @@ export const VERSIONS: Version[] = [
     what: "A spacing scale of five steps as variables. The boxes' padding now comes from it.",
     why: "Spacing from a scale lines things up without measuring. A 13px here and a 15px there is how a layout starts to look off.",
     check: ["no px number for margin, padding or gap outside the scale", "both boxes use var(--space-\u2026)"],
+  },
+  {
+    id: "v07",
+    extends: "v06",
+    add: ["depth"],
+    title: "Corners and shadow",
+    what: "The mockup's soft look: one radius and one raised shadow as variables. The order panel sits on the page; the outlines go.",
+    why: "Depth replaces outlines: the eye reads a raised surface as a separate thing without a line around it.",
+    check: ["no dashed outlines left", "one --shadow-raised, reused, never a second copy of the shadow"],
   },
 ];
 

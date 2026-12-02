@@ -6,6 +6,7 @@ import "./styles/base.css";
 import "./styles/color.css";
 import "./styles/font.css";
 import "./styles/spacing.css";
+import "./styles/depth.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].

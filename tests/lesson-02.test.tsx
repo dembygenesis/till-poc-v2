@@ -34,4 +34,12 @@ describe("lesson 2 · the look", () => {
     expect(text).toContain('[data-f~="spacing"]');
     defines(text, "--space-1", "--space-2", "--space-3", "--space-4", "--space-5");
   });
+
+  it("success-v07-corners-and-shadow-are-variables-and-used", () => {
+    const text = css("depth");
+    expect(text).toContain('[data-f~="depth"]');
+    defines(text, "--radius", "--shadow-raised");
+    expect(text).toMatch(/border-radius:\s*var\(--radius\)/);
+    expect(text).toMatch(/box-shadow:\s*var\(--shadow-raised\)/);
+  });
 });

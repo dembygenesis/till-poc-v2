@@ -1,0 +1,16 @@
+/* v07 · corners and depth. Surfaces are raised, not outlined. */
+.till[data-f~="depth"] {
+  --radius: 20px;
+  --radius-small: 12px;
+  --shadow-raised: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  --shadow-inset: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+}
+.till[data-f~="depth"] > .menu,
+.till[data-f~="depth"] > .order {
+  outline: none;
+}
+.till[data-f~="depth"] > .order {
+  margin: var(--space-4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-raised);
+}
