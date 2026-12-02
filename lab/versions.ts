@@ -13,6 +13,7 @@ export const FEATURES = {
   font: "One font, three sizes: title, body, small.",
   spacing: "One spacing scale: 4, 8, 12, 16, 24.",
   depth: "Rounded corners and the soft raised shadow.",
+  card: "One menu card, every value written into it.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -89,6 +90,15 @@ export const VERSIONS: Version[] = [
     what: "The mockup's soft look: one radius and one raised shadow as variables. The order panel sits on the page; the outlines go.",
     why: "Depth replaces outlines: the eye reads a raised surface as a separate thing without a line around it.",
     check: ["no dashed outlines left", "one --shadow-raised, reused, never a second copy of the shadow"],
+  },
+  {
+    id: "v08",
+    extends: "v07",
+    add: ["card"],
+    title: "One card",
+    what: "A single menu card in the menu box: thumbnail, name, price. Every value is written straight into it.",
+    why: "Get one card looking right before there are thirteen. A wrong shadow fixed once is fixed everywhere later.",
+    check: ["it looks like the mockup's Matcha Latte card", "it is a button: tab reaches it"],
   },
 ];
 

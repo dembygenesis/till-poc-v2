@@ -1,12 +1,14 @@
 "use client";
 
 import { Feature, useFeature, useFeatures } from "@/lab/features";
+import { Menu } from "./Menu";
 import "./styles/layout.css";
 import "./styles/base.css";
 import "./styles/color.css";
 import "./styles/font.css";
 import "./styles/spacing.css";
 import "./styles/depth.css";
+import "./styles/card.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -18,7 +20,7 @@ export function Till() {
       {layout ? (
         <>
           <section className="menu" aria-label="Menu">
-            Menu
+            <Menu />
           </section>
           <aside className="order" aria-label="Order">
             Order

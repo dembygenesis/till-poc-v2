@@ -1,0 +1,36 @@
+/* v08 · the card: a raised tile with a thumbnail, a name and a price. */
+.till[data-f~="card"] .card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 160px;
+  padding: var(--space-4) var(--space-3);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.till[data-f~="card"] .card-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--swatch, var(--accent));
+}
+.till[data-f~="card"] .card-thumb-matcha {
+  --swatch: var(--accent);
+}
+.till[data-f~="card"] .card-name {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: center;
+}
+.till[data-f~="card"] .card-price {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+}
