@@ -2,6 +2,7 @@
 
 import { Feature, useFeature, useFeatures } from "@/lab/features";
 import { Menu } from "./Menu";
+import { TabBar } from "./TabBar";
 import { TopBar } from "./TopBar";
 import "./styles/layout.css";
 import "./styles/base.css";
@@ -14,6 +15,7 @@ import "./styles/card-data.css";
 import "./styles/grid.css";
 import "./styles/states.css";
 import "./styles/top-bar.css";
+import "./styles/tabs.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -26,6 +28,9 @@ export function Till() {
         <>
           <Feature name="topBar">
             <TopBar />
+          </Feature>
+          <Feature name="tabs">
+            <TabBar />
           </Feature>
           <section className="menu" aria-label="Menu">
             <Menu />

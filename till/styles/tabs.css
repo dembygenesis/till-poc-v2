@@ -1,0 +1,38 @@
+/* v13 · tabs: pills that press in when selected. */
+.till[data-f~="tabs"] {
+  grid-template-rows: auto auto 1fr;
+}
+.till[data-f~="tabs"] .tab-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+}
+.till[data-f~="tabs"] .tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.till[data-f~="tabs"] .tab[aria-selected="true"] {
+  box-shadow: var(--shadow-inset);
+  color: var(--accent);
+  font-weight: 600;
+}
+.till[data-f~="tabs"] .tab-badge {
+  min-width: 18px;
+  padding: 0 var(--space-1);
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 10px;
+  text-align: center;
+}

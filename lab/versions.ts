@@ -18,6 +18,7 @@ export const FEATURES = {
   grid: "Every menu item as a card, in a grid.",
   states: "Cards show sold out, low stock and sizes.",
   topBar: "The top bar: staff, order number, shift.",
+  tabs: "Tabs: Orders, Tickets, Shifts, Receipts.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -139,6 +140,15 @@ export const VERSIONS: Version[] = [
     what: "A bar across the top: who is at the till, the open order, the shift. The grid gets a row for it.",
     why: "The cashier checks who and which order before every sale. It goes where the eye starts: top left.",
     check: ["the bar spans both columns", "the order number and shift read as quieter than the name"],
+  },
+  {
+    id: "v13",
+    extends: "v12",
+    add: ["tabs"],
+    title: "Tab bar",
+    what: "Four tabs under the top bar. Orders is selected and pressed in; Tickets and Receipts carry a count.",
+    why: "The till is four places. Showing all four now fixes where they go, even before three of them work.",
+    check: ["Orders looks pressed, the others raised", "a screen reader hears a tab list, not four buttons"],
   },
 ];
 

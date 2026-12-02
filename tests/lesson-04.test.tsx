@@ -10,4 +10,12 @@ describe("lesson 4 · placing them", () => {
     expect(bar).toHaveTextContent("Order #3");
     expect(bar).toHaveTextContent("Shift: Open");
   });
+
+  it("success-v13-four-tabs-orders-selected", () => {
+    renderVersion("v13");
+    const tabs = within(screen.getByRole("tablist")).getAllByRole("tab");
+    expect(tabs.map((t) => t.textContent?.replace(/\d+$/, "").trim())).toEqual(["Orders", "Tickets", "Shifts", "Receipts"]);
+    expect(screen.getByRole("tab", { name: /Orders/ })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: /Tickets/ })).toHaveAttribute("aria-selected", "false");
+  });
 });
