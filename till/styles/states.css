@@ -1,0 +1,14 @@
+/* v11 · states: sold out is greyed and cannot be tapped; low stock warns. */
+.till[data-f~="states"] .card-sold-out {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.till[data-f~="states"] .card-note {
+  color: var(--text-muted);
+}
+.till[data-f~="states"] .card-sold {
+  color: var(--danger);
+}
+.till[data-f~="states"] .card-low {
+  color: var(--warning);
+}

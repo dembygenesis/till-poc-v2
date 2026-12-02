@@ -16,6 +16,7 @@ export const FEATURES = {
   card: "One menu card, every value written into it.",
   cardData: "The same card, every value from one data object.",
   grid: "Every menu item as a card, in a grid.",
+  states: "Cards show sold out, low stock and sizes.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -119,6 +120,15 @@ export const VERSIONS: Version[] = [
     what: "tiles() turns the menu into one tile per thing to tap: sizes of a drink collapse into one card. A grid lays them out.",
     why: "The list decides what to show, the grid decides where. Changing the menu never means touching the layout.",
     check: ["13 cards, in the mockup's order", "narrow the window: columns drop, cards keep their width"],
+  },
+  {
+    id: "v11",
+    extends: "v10",
+    add: ["states"],
+    title: "Card states",
+    what: "A sold-out card is greyed and cannot be tapped, a card with 3 or fewer left warns, a drink with sizes says how many.",
+    why: "A design is done when it handles the unhappy cases. The till that sells a sold-out muffin is the one the caf\u00e9 stops trusting.",
+    check: ["Blueberry Muffin: greyed, says Sold out, tapping it does nothing", "Banana Bread: Low stock: 3 left", "Matcha Latte: 3 sizes"],
   },
 ];
 

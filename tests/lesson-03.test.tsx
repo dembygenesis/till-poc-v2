@@ -41,6 +41,15 @@ describe("lesson 3 · components", () => {
     ]);
   });
 
+  it("success-v11-a-card-shows-its-state", () => {
+    renderVersion("v11");
+    const m = within(menu());
+    expect(m.getByRole("button", { name: /Blueberry Muffin/ })).toBeDisabled();
+    expect(m.getByRole("button", { name: /Blueberry Muffin/ })).toHaveTextContent("Sold out");
+    expect(m.getByRole("button", { name: /Banana Bread/ })).toHaveTextContent("Low stock: 3 left");
+    expect(m.getByRole("button", { name: /Matcha Latte/ })).toHaveTextContent("3 sizes");
+  });
+
   it("error-v10-without-states-a-sold-out-card-is-still-a-plain-card", () => {
     renderVersion("v10");
     expect(within(menu()).getByRole("button", { name: /Blueberry Muffin/ })).not.toHaveTextContent("Sold out");
