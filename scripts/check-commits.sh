@@ -2,7 +2,7 @@
 # Lints every commit since lesson-00 (or since the first commit, before it exists).
 #
 #   scripts/check-commits.sh            messages only
-#   scripts/check-commits.sh --replay   also checks out each commit and runs make check
+#   scripts/check-commits.sh --replay   also checks out each commit and runs npm run check on each
 #
 # The rules are the house style:
 #   subject   type(scope): imperative summary, lowercase, at most 50 characters, no period
@@ -46,7 +46,7 @@ if [ "${1:-}" = "--replay" ]; then
   [ -f package.json ] && [ -d node_modules ] && ln -s "$PWD/node_modules" "$work/node_modules"
   for c in $(git rev-list --reverse "$base..HEAD"); do
     git -C "$work" checkout -q "$c"
-    if make -C "$work" -s check >/dev/null 2>&1; then
+    if (cd "$work" && npm run --silent check) >/dev/null 2>&1; then
       printf '✓ green %s\n' "$(git rev-parse --short "$c")"
     else
       printf '✗ red   %s %s\n' "$(git rev-parse --short "$c")" "$(git log -1 --format=%s "$c")"
