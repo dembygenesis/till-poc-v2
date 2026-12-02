@@ -21,6 +21,7 @@ export const FEATURES = {
   tabs: "Tabs: Orders, Tickets, Shifts, Receipts.",
   search: "A search box above the menu.",
   chips: "Category chips: All, Coffee, Non-Coffee, Pastries, Meals, Add-Ons.",
+  cart: "The cart panel: lines, total, Save Ticket and Checkout.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -169,6 +170,15 @@ export const VERSIONS: Version[] = [
     what: "A row of chips under the search box: All, then each category from the data. All is pressed.",
     why: "The chips come from CATEGORIES in the data, so a new category is one line there, not a new button here.",
     check: ["All looks pressed", "add a category to CATEGORIES: a chip appears"],
+  },
+  {
+    id: "v16",
+    extends: "v15",
+    add: ["cart"],
+    title: "Cart panel",
+    what: "The order panel, styled against the mockup's sample order: two lines, the total, Save Ticket and Checkout. Nothing is live yet.",
+    why: "Style it with fixed data first. When v17 makes it live, only the data changes, not the look.",
+    check: ["Checkout is the only filled button", "the total sits at the bottom, whatever the number of lines"],
   },
 ];
 

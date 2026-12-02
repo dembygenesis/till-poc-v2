@@ -31,4 +31,13 @@ describe("lesson 4 · placing them", () => {
     expect(chips.map((c) => c.textContent)).toEqual(["All", "Coffee", "Non-Coffee", "Pastries", "Meals", "Add-Ons"]);
     expect(chips[0]).toHaveAttribute("aria-pressed", "true");
   });
+
+  it("success-v16-the-cart-panel-with-one-primary-action", () => {
+    renderVersion("v16");
+    const order = screen.getByRole("complementary", { name: "Order" });
+    expect(within(order).getByRole("heading", { name: "Order #3" })).toBeInTheDocument();
+    expect(order).toHaveTextContent("Total");
+    expect(within(order).getByRole("button", { name: "Checkout" })).toHaveClass("primary");
+    expect(within(order).getByRole("button", { name: "Save Ticket" })).not.toHaveClass("primary");
+  });
 });
