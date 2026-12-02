@@ -24,4 +24,12 @@ describe("lesson 7 · payment", () => {
     await user.click(order().getByRole("button", { name: "Back to cart" }));
     expect(order().getAllByRole("listitem")[0]).toHaveTextContent("Croissant");
   });
+
+  it("success-v26-cash-takes-an-amount-or-a-quick-amount", async () => {
+    const user = await checkout("v26");
+    const quick = order().getAllByRole("button", { name: /^₱\d+$/ }).map((b) => b.textContent);
+    expect(quick).toEqual(["₱170", "₱200"]);
+    await user.click(order().getByRole("button", { name: "₱200" }));
+    expect(order().getByRole("spinbutton", { name: "Amount tendered" })).toHaveValue(200);
+  });
 });

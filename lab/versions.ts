@@ -31,6 +31,7 @@ export const FEATURES = {
   required: "A required choice, and the item's live total.",
   lineMods: "The choices go on the order line and into its price.",
   payment: "Checkout swaps the cart for the payment panel.",
+  cash: "Cash: an amount tendered, or a quick amount.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -269,6 +270,15 @@ export const VERSIONS: Version[] = [
     what: "Checkout replaces the cart with payment in the same panel: the lines in short and the total. Back to cart returns to the cart exactly as it was. Checkout waits for a first line.",
     why: "Where the order is (being built or being paid) is one more piece of state in the order's owner. The cart is not thrown away, so going back loses nothing.",
     check: ["Checkout on an empty order does nothing", "Back to cart: every line still there"],
+  },
+  {
+    id: "v26",
+    extends: "v25",
+    add: ["cash"],
+    title: "Cash",
+    what: "Cash is the payment method. The cashier types the amount handed over, or taps a quick amount: the exact total, then the next round 50 and 100.",
+    why: "Quick amounts are computed from the total, so they are always the notes a customer would hand over for this order, never a fixed list.",
+    check: ["a \u20b1170 order offers \u20b1170 and \u20b1200", "tapping a quick amount fills the field"],
   },
 ];
 

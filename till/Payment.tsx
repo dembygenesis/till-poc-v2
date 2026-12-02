@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { useFeature } from "@/lab/features";
 import { lineName, linePrice, total, useOrder } from "./order";
 import { peso } from "./money";
 
@@ -7,6 +9,8 @@ import { peso } from "./money";
 // to cart returns to it untouched.
 export function Payment() {
   const order = useOrder();
+  const cash = useFeature("cash");
+  const [tendered, setTendered] = useState("");
   if (!order) return null;
   const due = total(order.lines);
   return (
@@ -31,6 +35,40 @@ export function Payment() {
         <span>Total</span>
         <span data-testid="pay-total">{peso(due)}</span>
       </p>
+      {cash && (
+        <>
+          <div className="pay-methods" role="group" aria-label="Payment method">
+            <button type="button" aria-pressed="true">
+              Cash
+            </button>
+          </div>
+          <label className="pay-amount">
+            Amount
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              aria-label="Amount tendered"
+              value={tendered}
+              onChange={(e) => setTendered(e.target.value)}
+            />
+          </label>
+          <div className="pay-quick">
+            {quickAmounts(due).map((a) => (
+              <button key={a} type="button" onClick={() => setTendered(String(a))}>
+                {peso(a)}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
+}
+
+// The notes a customer is likely to hand over: the exact amount, then the next
+// round 50 and 100 above it, each once.
+export function quickAmounts(due: number): number[] {
+  const up = (step: number) => Math.ceil(due / step) * step;
+  return [...new Set([due, up(50), up(100)])];
 }

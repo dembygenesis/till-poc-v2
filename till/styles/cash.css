@@ -1,0 +1,42 @@
+/* v26 · cash: the method, the amount pressed into the panel, quick notes. */
+.till[data-f~="cash"] .pay-methods,
+.till[data-f~="cash"] .pay-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.till[data-f~="cash"] .pay-methods button,
+.till[data-f~="cash"] .pay-quick button {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.till[data-f~="cash"] .pay-methods [aria-pressed="true"] {
+  box-shadow: var(--shadow-inset);
+  color: var(--accent);
+  font-weight: 600;
+}
+.till[data-f~="cash"] .pay-amount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-small);
+}
+.till[data-f~="cash"] .pay-amount input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  box-shadow: var(--shadow-inset);
+  font: inherit;
+  text-align: right;
+  color: var(--text-primary);
+}
