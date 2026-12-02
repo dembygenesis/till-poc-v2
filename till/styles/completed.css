@@ -1,0 +1,23 @@
+/* v28 · the completed sale: the change is the biggest number on screen. */
+.till[data-f~="completed"] .done p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+.till[data-f~="completed"] .done-change {
+  margin: var(--space-4) 0;
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 700;
+}
+.till[data-f~="completed"] .done .primary {
+  width: 100%;
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

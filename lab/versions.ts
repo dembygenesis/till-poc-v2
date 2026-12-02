@@ -33,6 +33,7 @@ export const FEATURES = {
   payment: "Checkout swaps the cart for the payment panel.",
   cash: "Cash: an amount tendered, or a quick amount.",
   change: "Change or short, and Complete waits for enough.",
+  completed: "Complete shows the sale, New Order clears the till.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -289,6 +290,15 @@ export const VERSIONS: Version[] = [
     what: "Below the amount: what was tendered, and the change, or how much is still short in red. Complete Order stays disabled while the money is short.",
     why: "Change is computed from the total and the amount, never typed. A disabled button is the rule made visible: a short sale cannot complete.",
     check: ["\u20b1100 on a \u20b1170 order: \u20b170 short, Complete disabled", "\u20b1200: \u20b130 change, Complete enabled"],
+  },
+  {
+    id: "v28",
+    extends: "v27",
+    add: ["completed"],
+    title: "Order complete",
+    what: "Complete Order shows the sale: total, tendered and, biggest, the change to hand back. New Order clears the lines and returns to the cart.",
+    why: "After the sale, the cashier needs one number: the change. Everything else on the screen gets out of its way.",
+    check: ["\u20b1200 for a \u20b1170 order: the dialog shows \u20b130", "New Order: an empty cart, Orders tab"],
   },
 ];
 

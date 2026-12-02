@@ -44,4 +44,15 @@ describe("lesson 7 · payment", () => {
     expect(order().getByTestId("change")).toHaveTextContent("₱30");
     expect(order().getByRole("button", { name: /Complete Order/ })).toBeEnabled();
   });
+
+  it("success-v28-complete-shows-the-change-and-starts-a-new-order", async () => {
+    const user = await checkout("v28");
+    await user.click(order().getByRole("button", { name: "₱200" }));
+    await user.click(order().getByRole("button", { name: /Complete Order/ }));
+    const done = within(screen.getByRole("dialog", { name: "Order complete" }));
+    expect(done.getByTestId("sale-change")).toHaveTextContent("₱30");
+    await user.click(done.getByRole("button", { name: "New Order" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(order().queryAllByRole("listitem")).toHaveLength(0);
+  });
 });

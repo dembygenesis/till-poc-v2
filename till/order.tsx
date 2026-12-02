@@ -17,7 +17,8 @@ function keyOf(item: MenuItem, options: Option[]): string {
 export type Action =
   | { type: "add"; item: MenuItem; options?: Option[] }
   | { type: "more"; key: string }
-  | { type: "less"; key: string };
+  | { type: "less"; key: string }
+  | { type: "clear" };
 
 function reduce(lines: Line[], action: Action): Line[] {
   switch (action.type) {
@@ -35,20 +36,42 @@ function reduce(lines: Line[], action: Action): Line[] {
       return lines
         .map((l) => (l.key === action.key ? { ...l, qty: l.qty - 1 } : l))
         .filter((l) => l.qty > 0);
+    case "clear":
+      return [];
   }
 }
 
 // v25 · where the order is: being built, or being paid for.
 export type Stage = "cart" | "payment";
 
-type Order = { lines: Line[]; dispatch: Dispatch<Action>; stage: Stage; setStage: (s: Stage) => void };
+// v28 · a finished sale: what was due, what was handed over, the change.
+export type Sale = { total: number; tendered: number; change: number };
+
+type Order = {
+  lines: Line[];
+  dispatch: Dispatch<Action>;
+  stage: Stage;
+  setStage: (s: Stage) => void;
+  sale: Sale | null;
+  complete: (sale: Sale) => void;
+  newOrder: () => void;
+};
 
 const OrderContext = createContext<Order | null>(null);
 
 export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [lines, dispatch] = useReducer(reduce, []);
   const [stage, setStage] = useState<Stage>("cart");
-  return <OrderContext value={{ lines, dispatch, stage, setStage }}>{children}</OrderContext>;
+  const [sale, setSale] = useState<Sale | null>(null);
+  const complete = (s: Sale) => setSale(s);
+  const newOrder = () => {
+    dispatch({ type: "clear" });
+    setStage("cart");
+    setSale(null);
+  };
+  return (
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder }}>{children}</OrderContext>
+  );
 }
 
 // useOrder is null outside a till: a card rendered on its own adds to nothing.

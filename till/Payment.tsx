@@ -78,6 +78,8 @@ export function quickAmounts(due: number): number[] {
 // v27 · what is left between the money and the total, computed from both.
 // Short is shown in red, and Complete waits until there is enough.
 function Settle({ due, tendered }: { due: number; tendered: number }) {
+  const finishes = useFeature("completed");
+  const order = useOrder();
   const diff = tendered - due;
   const short = diff < 0;
   return (
@@ -90,7 +92,12 @@ function Settle({ due, tendered }: { due: number; tendered: number }) {
         <span>Change</span>
         <span data-testid="change">{short ? `${peso(-diff)} short` : peso(diff)}</span>
       </p>
-      <button type="button" className="primary complete" disabled={short}>
+      <button
+        type="button"
+        className="primary complete"
+        disabled={short}
+        onClick={finishes && order ? () => order.complete({ total: due, tendered, change: diff }) : undefined}
+      >
         Complete Order · {peso(due)}
       </button>
     </div>

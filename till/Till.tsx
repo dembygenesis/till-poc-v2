@@ -29,6 +29,7 @@ import "./styles/required.css";
 import "./styles/payment.css";
 import "./styles/cash.css";
 import "./styles/change.css";
+import "./styles/completed.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
