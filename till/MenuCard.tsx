@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import type { MenuItem } from "@/data/menu";
 import { useFeature } from "@/lab/features";
 import { peso } from "./money";
+import { useOrder } from "./order";
 
 // A tile is what one card shows: an item, and how many sizes it stands for.
 export type Tile = { item: MenuItem; sizes: number };
@@ -16,11 +17,18 @@ const LOW_STOCK = 3;
 export function MenuCard({ tile }: { tile: Tile }) {
   const { item, sizes } = tile;
   const states = useFeature("states");
+  const adds = useFeature("addToCart");
+  const order = useOrder();
   const soldOut = states && item.stock === 0;
   const low = states && item.stock !== null && item.stock > 0 && item.stock <= LOW_STOCK;
   const swatch = { "--swatch": item.swatch } as CSSProperties;
   return (
-    <button type="button" className={soldOut ? "card card-sold-out" : "card"} disabled={soldOut}>
+    <button
+      type="button"
+      className={soldOut ? "card card-sold-out" : "card"}
+      disabled={soldOut}
+      onClick={adds && order ? () => order.dispatch({ type: "add", item }) : undefined}
+    >
       <span className={item.image ? "card-thumb card-thumb-image" : "card-thumb"} style={swatch} aria-hidden>
         {!item.image && item.name[0]}
       </span>

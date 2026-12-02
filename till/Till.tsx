@@ -3,6 +3,7 @@
 import { Feature, useFeature, useFeatures } from "@/lab/features";
 import { Cart } from "./Cart";
 import { Menu } from "./Menu";
+import { OrderProvider } from "./order";
 import { TabBar } from "./TabBar";
 import { TopBar } from "./TopBar";
 import "./styles/layout.css";
@@ -20,6 +21,7 @@ import "./styles/tabs.css";
 import "./styles/search.css";
 import "./styles/chips.css";
 import "./styles/cart.css";
+import "./styles/add-to-cart.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -30,7 +32,7 @@ export function Till() {
   return (
     <main className="till" data-f={[...features].join(" ")}>
       {layout ? (
-        <>
+        <OrderProvider>
           <Feature name="topBar">
             <TopBar />
           </Feature>
@@ -43,7 +45,7 @@ export function Till() {
           <aside className="order" aria-label="Order">
             {cart ? <Cart /> : "Order"}
           </aside>
-        </>
+        </OrderProvider>
       ) : (
         <Feature name="page">
           <h1>Till</h1>

@@ -1,0 +1,7 @@
+/* v17 · an empty order says what to do, instead of showing nothing. */
+.till[data-f~="addToCart"] .cart-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}

@@ -1,5 +1,7 @@
 import { SESSION } from "@/data/session";
+import { useFeature } from "@/lab/features";
 import { peso } from "./money";
+import { lineName, useOrder } from "./order";
 
 // v16 · the cart panel, styled against the mockup's sample order. The lines are
 // fixed: v17 replaces them with what the cashier taps.
@@ -9,24 +11,14 @@ const SAMPLE = [
 ];
 
 export function Cart() {
+  const live = useFeature("addToCart");
   return (
     <div className="cart">
       <h2>Order #{SESSION.order}</h2>
-      <ul className="cart-lines">
-        {SAMPLE.map((l) => (
-          <li key={l.name} className="cart-line">
-            <span>
-              <span className="line-name">{l.name}</span>
-              <small className="line-note">{l.note}</small>
-            </span>
-            <span className="line-qty">{l.qty}</span>
-            <span className="line-price">{peso(l.price)}</span>
-          </li>
-        ))}
-      </ul>
+      {live ? <LiveLines /> : <SampleLines />}
       <div className="cart-total">
         <span>Total</span>
-        <span>{peso(425)}</span>
+        <span data-testid="total">{live ? "—" : peso(425)}</span>
       </div>
       <div className="cart-actions">
         <button type="button">Save Ticket</button>
@@ -35,5 +27,39 @@ export function Cart() {
         </button>
       </div>
     </div>
+  );
+}
+
+function SampleLines() {
+  return (
+    <ul className="cart-lines">
+      {SAMPLE.map((l) => (
+        <li key={l.name} className="cart-line">
+          <span>
+            <span className="line-name">{l.name}</span>
+            <small className="line-note">{l.note}</small>
+          </span>
+          <span className="line-qty">{l.qty}</span>
+          <span className="line-price">{peso(l.price)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// v17 · the lines the cashier tapped. Empty until the first tap.
+function LiveLines() {
+  const lines = useOrder()?.lines ?? [];
+  if (lines.length === 0) return <p className="cart-empty">Tap an item to start the order.</p>;
+  return (
+    <ul className="cart-lines">
+      {lines.map((l) => (
+        <li key={l.item.id} className="cart-line">
+          <span className="line-name">{lineName(l.item)}</span>
+          <span className="line-qty">{l.qty}</span>
+          <span className="line-price">{peso(l.item.price * l.qty)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

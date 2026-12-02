@@ -22,6 +22,7 @@ export const FEATURES = {
   search: "A search box above the menu.",
   chips: "Category chips: All, Coffee, Non-Coffee, Pastries, Meals, Add-Ons.",
   cart: "The cart panel: lines, total, Save Ticket and Checkout.",
+  addToCart: "Tapping a card adds it to the order.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -179,6 +180,15 @@ export const VERSIONS: Version[] = [
     what: "The order panel, styled against the mockup's sample order: two lines, the total, Save Ticket and Checkout. Nothing is live yet.",
     why: "Style it with fixed data first. When v17 makes it live, only the data changes, not the look.",
     check: ["Checkout is the only filled button", "the total sits at the bottom, whatever the number of lines"],
+  },
+  {
+    id: "v17",
+    extends: "v16",
+    add: ["addToCart"],
+    title: "Add to cart",
+    what: "The order starts empty. Tapping a card adds a line; tapping it again adds to that line's quantity. The order lives in one place, the till, so the menu and the cart share it.",
+    why: "Two components need the same data: lift it to their closest common parent and pass it down, instead of keeping two copies in step.",
+    check: ["tap Croissant twice: one line, quantity 2", "tap the sold-out muffin: nothing happens", "the total still says \u2014 (v19 computes it)"],
   },
 ];
 
