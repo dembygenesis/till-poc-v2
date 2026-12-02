@@ -1,0 +1,34 @@
+/* v31 · an e-wallet view: the amount big, a QR to scan, one confirm. */
+.till[data-f~="gcash"] .wallet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+.till[data-f~="gcash"] .wallet-amount {
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 700;
+}
+.till[data-f~="gcash"] .qr {
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-small);
+  background:
+    repeating-linear-gradient(90deg, var(--text-primary) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(0deg, var(--text-primary) 0 8px, transparent 8px 16px);
+  background-blend-mode: difference;
+  box-shadow: var(--shadow-inset);
+  opacity: 0.8;
+}
+.till[data-f~="gcash"] .qr-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.till[data-f~="gcash"] .wallet-hint {
+  font-size: var(--fs-small);
+  text-align: center;
+  color: var(--text-muted);
+}

@@ -45,7 +45,7 @@ function reduce(lines: Line[], action: Action): Line[] {
 export type Stage = "cart" | "payment";
 
 // v28 · a finished sale: what was due, what was handed over, the change.
-export type Sale = { total: number; tendered: number; change: number };
+export type Sale = { total: number; tendered: number; change: number; method?: string };
 
 type Order = {
   lines: Line[];

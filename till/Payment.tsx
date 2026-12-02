@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useFeature } from "@/lab/features";
 import { lineName, linePrice, total, useOrder } from "./order";
 import { peso } from "./money";
+import { Wallet } from "./Wallet";
 
 // v25 · paying for the order: it replaces the cart in the same panel, and Back
 // to cart returns to it untouched.
@@ -12,6 +13,8 @@ export function Payment() {
   const cash = useFeature("cash");
   const settles = useFeature("change");
   const [tendered, setTendered] = useState("");
+  const [method, setMethod] = useState("Cash");
+  const methods = useMethods();
   if (!order) return null;
   const due = total(order.lines);
   return (
@@ -37,12 +40,16 @@ export function Payment() {
         <span data-testid="pay-total">{peso(due)}</span>
       </p>
       {cash && (
-        <>
-          <div className="pay-methods" role="group" aria-label="Payment method">
-            <button type="button" aria-pressed="true">
-              Cash
+        <div className="pay-methods" role="group" aria-label="Payment method">
+          {methods.map((m) => (
+            <button key={m} type="button" aria-pressed={m === method} onClick={() => setMethod(m)}>
+              {m}
             </button>
-          </div>
+          ))}
+        </div>
+      )}
+      {cash && method === "Cash" && (
+        <>
           <label className="pay-amount">
             Amount
             <input
@@ -63,7 +70,8 @@ export function Payment() {
           </div>
         </>
       )}
-      {settles && <Settle due={due} tendered={Number(tendered) || 0} />}
+      {settles && method === "Cash" && <Settle due={due} tendered={Number(tendered) || 0} />}
+      {method !== "Cash" && <Wallet name={method} due={due} />}
     </div>
   );
 }
@@ -96,10 +104,17 @@ function Settle({ due, tendered }: { due: number; tendered: number }) {
         type="button"
         className="primary complete"
         disabled={short}
-        onClick={finishes && order ? () => order.complete({ total: due, tendered, change: diff }) : undefined}
+        onClick={finishes && order ? () => order.complete({ total: due, tendered, change: diff, method: "Cash" }) : undefined}
       >
         Complete Order · {peso(due)}
       </button>
     </div>
   );
+}
+
+// The methods this version takes, in the mockup's order. Each one a later
+// version adds is one entry here and, for a wallet, no new component.
+function useMethods(): string[] {
+  const gcash = useFeature("gcash");
+  return ["Cash", ...(gcash ? ["GCash"] : [])];
 }

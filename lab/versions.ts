@@ -36,6 +36,7 @@ export const FEATURES = {
   completed: "Complete shows the sale, New Order clears the till.",
   themes: "Four palettes and a dark mode.",
   phone: "The phone layout: one column, the order as a sheet.",
+  gcash: "GCash: a QR to scan and a confirm.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -319,6 +320,15 @@ export const VERSIONS: Version[] = [
     what: "Under 768px wide the till is one column, and the order is a sheet that slides up from a bar at the bottom: View order (n) and its total.",
     why: "Same components, a different arrangement: the layout is CSS, so the phone is a media query, not a second app.",
     check: ["narrow the window under 768px: one column, the bar at the bottom", "tap the bar: the order slides up; tap again: back to the menu"],
+  },
+  {
+    id: "v31",
+    extends: "v30",
+    add: ["gcash"],
+    title: "GCash",
+    what: "A second payment method. GCash shows the amount, a QR to scan, and Confirm GCash Payment, which completes the sale for the exact amount.",
+    why: "A method is one entry in a list plus a view. Cash keeps its amount and change; a wallet is always exact, so it has no change to show.",
+    check: ["Cash still works as before", "GCash: \u20b10 change on the completed sale"],
   },
 ];
 
