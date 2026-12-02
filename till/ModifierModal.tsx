@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MENU, type MenuItem } from "@/data/menu";
 import { groupsFor, type Option } from "@/data/modifiers";
+import { useFeature } from "@/lab/features";
 import { peso } from "./money";
 
 type Props = {
@@ -29,6 +30,7 @@ export function ModifierModal({ item, onAdd, onClose }: Props) {
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
+  const required = useFeature("required");
   const chosen = sizes.find((s) => s.id === sizeId) ?? item;
   const options = groups.flatMap((g) => g.options.filter((o) => picked[g.id]?.includes(o.id)));
   const toggle = (groupId: number, optionId: number, single: boolean) =>
@@ -37,6 +39,9 @@ export function ModifierModal({ item, onAdd, onClose }: Props) {
       if (single) return { ...p, [groupId]: [optionId] };
       return { ...p, [groupId]: now.includes(optionId) ? now.filter((x) => x !== optionId) : [...now, optionId] };
     });
+  // v23 · the item's price as chosen, computed from the choices, never stored.
+  const itemTotal = chosen.price + options.reduce((sum, o) => sum + o.price, 0);
+  const missing = required && groups.some((g) => g.required && !(picked[g.id]?.length > 0));
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -72,7 +77,9 @@ export function ModifierModal({ item, onAdd, onClose }: Props) {
             aria-label={g.name}
             className="mod-group"
           >
-            <legend>{g.name}</legend>
+            <legend>
+              {g.name} {required && g.required && <span className="mod-required">Required</span>}
+            </legend>
             {g.options.map((o) => (
               <label key={o.id} className="mod-option">
                 <input
@@ -87,11 +94,17 @@ export function ModifierModal({ item, onAdd, onClose }: Props) {
           </fieldset>
         ))}
 
+        {required && (
+          <p className="modal-total">
+            Item total <span data-testid="item-total">{peso(itemTotal)}</span>
+          </p>
+        )}
+
         <footer className="modal-actions">
           <button type="button" onClick={onClose}>
             Cancel
           </button>
-          <button type="button" className="primary" onClick={() => onAdd(chosen, options)}>
+          <button type="button" className="primary" disabled={missing} onClick={() => onAdd(chosen, options)}>
             Add to Order
           </button>
         </footer>

@@ -25,6 +25,7 @@ import "./styles/add-to-cart.css";
 import "./styles/quantity.css";
 import "./styles/order-details.css";
 import "./styles/modifiers.css";
+import "./styles/required.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].

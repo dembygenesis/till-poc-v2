@@ -31,4 +31,15 @@ describe("lesson 6 · the modal", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(order().queryAllByRole("listitem")).toHaveLength(0);
   });
+
+  it("success-v23-a-required-choice-and-a-live-item-total", async () => {
+    const { user, dialog } = await openMatcha("v23");
+    const sugar = dialog.getByRole("radiogroup", { name: /Sugar Level/ });
+    expect(sugar).toHaveTextContent("Required");
+    expect(within(sugar).getByRole("radio", { name: "100%" })).toBeChecked();
+    expect(dialog.getByTestId("item-total")).toHaveTextContent("₱180");
+    await user.click(dialog.getByRole("radio", { name: /Oat Milk/ }));
+    await user.click(dialog.getByRole("checkbox", { name: /Extra Shot/ }));
+    expect(dialog.getByTestId("item-total")).toHaveTextContent("₱235");
+  });
 });

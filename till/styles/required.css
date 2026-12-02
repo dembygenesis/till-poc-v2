@@ -1,0 +1,25 @@
+/* v23 · a required group says so; the item total sits above the actions. */
+.till[data-f~="required"] .mod-required {
+  margin-left: var(--space-2);
+  padding: 1px var(--space-2);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+.till[data-f~="required"] .modal-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  color: var(--text-muted);
+}
+.till[data-f~="required"] .modal-total span {
+  color: var(--accent);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+.till[data-f~="required"] .modal-actions .primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

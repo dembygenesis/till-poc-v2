@@ -28,6 +28,7 @@ export const FEATURES = {
   find: "Search and chips filter the menu.",
   orderDetails: "Order type, table, customer and rewards email.",
   modifiers: "Tapping an item opens its choices: size, milk, add-ons.",
+  required: "A required choice, and the item's live total.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -239,6 +240,15 @@ export const VERSIONS: Version[] = [
     what: "Tapping a card opens its choices instead of adding straight away: the size, then each modifier group that applies. Add to Order adds the chosen size; Escape, Cancel or a click outside closes it.",
     why: "A dialog must close three ways and must not lose the page behind it. The choices do not reach the order yet: that is v24.",
     check: ["Escape closes it, nothing added", "focus starts inside the dialog", "pick Large: the line says Matcha Latte (Large)"],
+  },
+  {
+    id: "v23",
+    extends: "v22",
+    add: ["required"],
+    title: "Required choice",
+    what: "Sugar Level is marked Required and starts on its default. The item total updates as choices change; Add stays disabled while a required group is empty.",
+    why: "The item total is computed from the choices, like the order total in v19: never a number kept in sync by hand.",
+    check: ["Oat Milk and Extra Shot: \u20b1180 becomes \u20b1235", "Sugar Level cannot be left empty"],
   },
 ];
 
