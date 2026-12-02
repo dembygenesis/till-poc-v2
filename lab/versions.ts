@@ -23,6 +23,7 @@ export const FEATURES = {
   chips: "Category chips: All, Coffee, Non-Coffee, Pastries, Meals, Add-Ons.",
   cart: "The cart panel: lines, total, Save Ticket and Checkout.",
   addToCart: "Tapping a card adds it to the order.",
+  quantity: "\u2212 and + on each line; zero removes it.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -189,6 +190,15 @@ export const VERSIONS: Version[] = [
     what: "The order starts empty. Tapping a card adds a line; tapping it again adds to that line's quantity. The order lives in one place, the till, so the menu and the cart share it.",
     why: "Two components need the same data: lift it to their closest common parent and pass it down, instead of keeping two copies in step.",
     check: ["tap Croissant twice: one line, quantity 2", "tap the sold-out muffin: nothing happens", "the total still says \u2014 (v19 computes it)"],
+  },
+  {
+    id: "v18",
+    extends: "v17",
+    add: ["quantity"],
+    title: "Quantity",
+    what: "Each line gets \u2212 and +. Taking a line to zero removes it.",
+    why: "The rule lives in the reducer, not the button: zero removes the line however the quantity got there.",
+    check: ["\u2212 on a line of 1 removes it", "each button's label names its line, for a screen reader"],
   },
 ];
 

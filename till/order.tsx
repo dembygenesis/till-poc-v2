@@ -7,7 +7,10 @@ import type { MenuItem } from "@/data/menu";
 // adds) and the cart (which shows) read the same lines.
 export type Line = { item: MenuItem; qty: number };
 
-export type Action = { type: "add"; item: MenuItem };
+export type Action =
+  | { type: "add"; item: MenuItem }
+  | { type: "more"; id: number }
+  | { type: "less"; id: number };
 
 function reduce(lines: Line[], action: Action): Line[] {
   switch (action.type) {
@@ -16,6 +19,13 @@ function reduce(lines: Line[], action: Action): Line[] {
       if (found) return lines.map((l) => (l === found ? { ...l, qty: l.qty + 1 } : l));
       return [...lines, { item: action.item, qty: 1 }];
     }
+    case "more":
+      return lines.map((l) => (l.item.id === action.id ? { ...l, qty: l.qty + 1 } : l));
+    case "less":
+      // At zero the line goes: an order never holds a line of nothing.
+      return lines
+        .map((l) => (l.item.id === action.id ? { ...l, qty: l.qty - 1 } : l))
+        .filter((l) => l.qty > 0);
   }
 }
 

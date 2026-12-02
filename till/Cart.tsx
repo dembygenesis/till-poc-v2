@@ -49,14 +49,28 @@ function SampleLines() {
 
 // v17 · the lines the cashier tapped. Empty until the first tap.
 function LiveLines() {
-  const lines = useOrder()?.lines ?? [];
+  const order = useOrder();
+  const stepper = useFeature("quantity");
+  const lines = order?.lines ?? [];
   if (lines.length === 0) return <p className="cart-empty">Tap an item to start the order.</p>;
   return (
     <ul className="cart-lines">
       {lines.map((l) => (
         <li key={l.item.id} className="cart-line">
           <span className="line-name">{lineName(l.item)}</span>
-          <span className="line-qty">{l.qty}</span>
+          {stepper && order ? (
+            <span className="line-qty stepper">
+              <button type="button" aria-label={`Less ${lineName(l.item)}`} onClick={() => order.dispatch({ type: "less", id: l.item.id })}>
+                −
+              </button>
+              {l.qty}
+              <button type="button" aria-label={`More ${lineName(l.item)}`} onClick={() => order.dispatch({ type: "more", id: l.item.id })}>
+                +
+              </button>
+            </span>
+          ) : (
+            <span className="line-qty">{l.qty}</span>
+          )}
           <span className="line-price">{peso(l.item.price * l.qty)}</span>
         </li>
       ))}

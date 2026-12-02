@@ -18,4 +18,15 @@ describe("lesson 5 · it responds", () => {
     expect(lines()[0]).toHaveTextContent("Croissant");
     expect(lines()[0]).toHaveTextContent("2");
   });
+
+  it("success-v18-plus-and-minus-change-quantity-and-zero-removes-the-line", async () => {
+    renderVersion("v18");
+    const user = userEvent.setup();
+    await user.click(menu().getByRole("button", { name: /Croissant/ }));
+    await user.click(order().getByRole("button", { name: "More Croissant" }));
+    expect(lines()[0]).toHaveTextContent("2");
+    await user.click(order().getByRole("button", { name: "Less Croissant" }));
+    await user.click(order().getByRole("button", { name: "Less Croissant" }));
+    expect(lines()).toHaveLength(0);
+  });
 });

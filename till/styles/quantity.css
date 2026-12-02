@@ -1,0 +1,17 @@
+/* v18 · − and + beside the quantity: small, round, raised. */
+.till[data-f~="quantity"] .stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.till[data-f~="quantity"] .stepper button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+  font: inherit;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
