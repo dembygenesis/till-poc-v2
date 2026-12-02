@@ -1,0 +1,17 @@
+/* v38 · a receipt: lines, then the money, all from the recorded sale. */
+.till[data-f~="receiptDetail"] .receipt-detail p,
+.till[data-f~="receiptDetail"] .receipt-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.till[data-f~="receiptDetail"] .receipt-lines {
+  list-style: none;
+  padding: 0 0 var(--space-3);
+  border-bottom: 1px dashed var(--text-muted);
+  font-size: var(--fs-small);
+}
+.till[data-f~="receiptDetail"] .receipt-detail .modal-actions {
+  margin-top: var(--space-4);
+}

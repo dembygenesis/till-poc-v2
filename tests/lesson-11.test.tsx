@@ -29,4 +29,14 @@ describe("lesson 11 · receipts", () => {
     expect(receipt).toHaveTextContent("₱170");
     expect(receipt).toHaveTextContent("Cash");
   });
+
+  it("success-v38-a-receipt-shows-the-same-numbers-as-the-sale", async () => {
+    const user = await sell("v38");
+    await user.click(screen.getByRole("button", { name: "View TXN-00042" }));
+    const detail = within(screen.getByRole("dialog", { name: "Receipt TXN-00042" }));
+    expect(detail.getByText(/Croissant/)).toBeInTheDocument();
+    expect(detail.getByTestId("receipt-total")).toHaveTextContent("₱170");
+    expect(detail.getByTestId("receipt-tendered")).toHaveTextContent("₱200");
+    expect(detail.getByTestId("receipt-change")).toHaveTextContent("₱30");
+  });
 });

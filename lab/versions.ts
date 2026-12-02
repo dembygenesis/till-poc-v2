@@ -43,6 +43,7 @@ export const FEATURES = {
   ticketList: "The tabs switch; Tickets lists parked orders.",
   reopen: "Reopen a ticket: back into the cart, off the list.",
   receipts: "Every completed sale is listed under Receipts.",
+  receiptDetail: "A receipt in full: lines, total, payment, change.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -389,6 +390,15 @@ export const VERSIONS: Version[] = [
     what: "Completing a sale records a receipt: its transaction number, time, method and total, with each line written down as sold. The Receipts tab lists them, newest first, and its badge counts them.",
     why: "A receipt records the sale as it happened. Its lines keep their prices, so changing the menu tomorrow never rewrites yesterday's sale.",
     check: ["sell a croissant: Receipts shows 1, TXN-00042, \u20b1170, Cash", "two sales: the newest is first"],
+  },
+  {
+    id: "v38",
+    extends: "v37",
+    add: ["receiptDetail"],
+    title: "Receipt detail",
+    what: "View opens a receipt: each line with its choices and the price it sold for, the total, how it was paid, the tendered amount and the change.",
+    why: "Every number on it is the one recorded at the sale, never recomputed: recomputing would use today's menu, not the sale's.",
+    check: ["the numbers match what the completed-order dialog showed", "Escape closes it"],
   },
 ];
 
