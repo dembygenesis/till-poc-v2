@@ -9,6 +9,7 @@ export const FEATURES = {
   page: "A page that says Till.",
   layout: "Two boxes: the menu, and the order beside it.",
   base: "Browser defaults reset; plain background and padding.",
+  color: "The palette as variables: background, three text tones, one accent.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -49,6 +50,15 @@ export const VERSIONS: Version[] = [
     what: "Reset the browser's margins, size boxes by their border, give each box padding.",
     why: "A clean base means every later style is the only style: nothing from the browser leaks in.",
     check: ["no white gap around the page", "both boxes have the same padding"],
+  },
+  {
+    id: "v04",
+    extends: "v03",
+    add: ["color"],
+    title: "Color",
+    what: "The mockup's palette as CSS variables, on the till's root. Background and text now use them.",
+    why: "One place per color. Change --accent once and every button follows; a hex inside a component never would.",
+    check: ["search the components for # or rgb: nothing found", "change --accent in color.css: everything accent changes"],
   },
 ];
 

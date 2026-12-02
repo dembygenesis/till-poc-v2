@@ -1,0 +1,19 @@
+/* v04 · the palette, once. Components use var(--…), never a hex. */
+.till[data-f~="color"] {
+  --bg: #f0f2f5;
+  --text-primary: #2d2f36;
+  --text-secondary: #5c5f6a;
+  --text-muted: #94969e;
+  --accent: #5e8c64;
+  --danger: #c25656;
+  --warning: #b8962e;
+  --shadow-dark: rgba(180, 185, 195, 0.45);
+  --shadow-light: rgba(255, 255, 255, 0.85);
+
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+.till[data-f~="color"] h1,
+.till[data-f~="color"] h2 {
+  color: var(--text-primary);
+}

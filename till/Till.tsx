@@ -3,6 +3,7 @@
 import { Feature, useFeature, useFeatures } from "@/lab/features";
 import "./styles/layout.css";
 import "./styles/base.css";
+import "./styles/color.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
