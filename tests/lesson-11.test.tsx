@@ -1,0 +1,32 @@
+import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { renderVersion } from "./render";
+
+const menu = () => within(screen.getByRole("region", { name: "Menu" }));
+const order = () => within(screen.getByRole("complementary", { name: "Order" }));
+const tab = (name: string) => screen.getByRole("tab", { name: new RegExp(name) });
+
+// Sell a croissant (₱170) for ₱200 cash, start a new order, open Receipts.
+async function sell(version: string) {
+  renderVersion(version);
+  const user = userEvent.setup();
+  await user.click(menu().getByRole("button", { name: /Croissant/ }));
+  await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Add to Order" }));
+  await user.click(order().getByRole("button", { name: "Checkout" }));
+  await user.click(order().getByRole("button", { name: "₱200" }));
+  await user.click(order().getByRole("button", { name: /Complete Order/ }));
+  await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "New Order" }));
+  await user.click(tab("Receipts"));
+  return user;
+}
+
+describe("lesson 11 · receipts", () => {
+  it("success-v37-every-sale-is-on-the-receipts-tab", async () => {
+    await sell("v37");
+    expect(tab("Receipts")).toHaveTextContent("1");
+    const receipt = within(screen.getByRole("region", { name: "Receipts" })).getByRole("article", { name: "TXN-00042" });
+    expect(receipt).toHaveTextContent("₱170");
+    expect(receipt).toHaveTextContent("Cash");
+  });
+});

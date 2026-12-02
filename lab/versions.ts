@@ -42,6 +42,7 @@ export const FEATURES = {
   tickets: "Save Ticket parks the order; the Tickets tab counts it.",
   ticketList: "The tabs switch; Tickets lists parked orders.",
   reopen: "Reopen a ticket: back into the cart, off the list.",
+  receipts: "Every completed sale is listed under Receipts.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -379,6 +380,15 @@ export const VERSIONS: Version[] = [
     what: "Each ticket gets Reopen: its lines go back into the cart, it leaves the list, and the till returns to Orders. It waits while the cart has an order in it.",
     why: "A ticket is parked or being served, never both: reopening moves it, so there is never a copy to fall out of step.",
     check: ["Reopen: the lines are back, the Tickets badge drops", "with an order in the cart, Reopen is disabled and says why"],
+  },
+  {
+    id: "v37",
+    extends: "v36",
+    add: ["receipts"],
+    title: "Receipts list",
+    what: "Completing a sale records a receipt: its transaction number, time, method and total, with each line written down as sold. The Receipts tab lists them, newest first, and its badge counts them.",
+    why: "A receipt records the sale as it happened. Its lines keep their prices, so changing the menu tomorrow never rewrites yesterday's sale.",
+    check: ["sell a croissant: Receipts shows 1, TXN-00042, \u20b1170, Cash", "two sales: the newest is first"],
   },
 ];
 

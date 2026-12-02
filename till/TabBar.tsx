@@ -13,8 +13,13 @@ const TABS = [
 // v35 · given onSelect, the tabs switch sections.
 export function TabBar({ selected = "Orders", onSelect }: { selected?: string; onSelect?: (tab: string) => void }) {
   const live = useFeature("tickets");
-  const tickets = useOrder()?.tickets.length ?? 0;
-  const count = (t: { name: string; count: number }) => (live && t.name === "Tickets" ? tickets : t.count);
+  const recorded = useFeature("receipts");
+  const order = useOrder();
+  const count = (t: { name: string; count: number }) => {
+    if (live && t.name === "Tickets") return order?.tickets.length ?? 0;
+    if (recorded && t.name === "Receipts") return order?.receipts.length ?? 0;
+    return t.count;
+  };
   return (
     <div className="tab-bar" role="tablist" aria-label="Sections">
       {TABS.map((t) => (

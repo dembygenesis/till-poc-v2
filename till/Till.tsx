@@ -8,6 +8,7 @@ import { OrderPanel } from "./OrderPanel";
 import { PhoneOrderButton } from "./PhoneOrderButton";
 import { ThemePanel, type Mode, type Palette } from "./ThemePanel";
 import { TabBar } from "./TabBar";
+import { ReceiptList } from "./ReceiptList";
 import { TicketList } from "./TicketList";
 import { TopBar } from "./TopBar";
 import "./styles/layout.css";
@@ -40,6 +41,7 @@ import "./styles/gcash.css";
 import "./styles/split.css";
 import "./styles/tickets.css";
 import "./styles/reopen.css";
+import "./styles/receipts.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -55,6 +57,7 @@ export function Till() {
   const switches = useFeature("ticketList");
   const [tab, setTab] = useState("Orders");
   const onOrders = !switches || tab === "Orders";
+  const receipts = useFeature("receipts");
   return (
     <main
       className="till"
@@ -81,7 +84,13 @@ export function Till() {
             </>
           ) : (
             <section className="tab-page" aria-label={tab}>
-              {tab === "Tickets" ? <TicketList onReopened={() => setTab("Orders")} /> : <p className="tab-empty">Nothing here yet.</p>}
+              {tab === "Tickets" ? (
+                <TicketList onReopened={() => setTab("Orders")} />
+              ) : tab === "Receipts" && receipts ? (
+                <ReceiptList />
+              ) : (
+                <p className="tab-empty">Nothing here yet.</p>
+              )}
             </section>
           )}
           {phone && <PhoneOrderButton open={orderOpen} onToggle={() => setOrderOpen((o) => !o)} />}

@@ -3,6 +3,7 @@
 import { createContext, useContext, useReducer, useState, type Dispatch } from "react";
 import type { MenuItem } from "@/data/menu";
 import type { Option } from "@/data/modifiers";
+import { SESSION } from "@/data/session";
 
 // The order the cashier is building. One owner, the till, so the menu (which
 // adds) and the cart (which shows) read the same lines.
@@ -61,7 +62,17 @@ type Order = {
   tickets: Ticket[];
   saveTicket: () => void;
   reopen: (id: number) => void;
+  receipts: Receipt[];
 };
+
+// v37 · a finished sale on record. Its lines are written down as they were
+// sold, prices included: a receipt must not change when the menu does.
+export type ReceiptLine = { key: string; name: string; note: string; qty: number; price: number };
+export type Receipt = { txn: number; at: string; lines: ReceiptLine[]; sale: Sale };
+
+export function txnLabel(txn: number): string {
+  return `TXN-${String(txn).padStart(5, "0")}`;
+}
 
 // v34 · a parked order: its lines, kept aside until it is reopened.
 export type Ticket = { id: number; lines: Line[] };
@@ -74,7 +85,12 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [sale, setSale] = useState<Sale | null>(null);
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [nextTicket, setNextTicket] = useState(1);
-  const complete = (s: Sale) => setSale(s);
+  const [receipts, setReceipts] = useState<Receipt[]>([]);
+  const complete = (s: Sale) => {
+    setSale(s);
+    const sold = lines.map((l) => ({ key: l.key, name: lineName(l.item), note: lineNote(l), qty: l.qty, price: linePrice(l) }));
+    setReceipts((r) => [{ txn: SESSION.txn + r.length, at: new Date().toISOString(), lines: sold, sale: s }, ...r]);
+  };
   const saveTicket = () => {
     if (lines.length === 0) return;
     setTickets((t) => [...t, { id: nextTicket, lines }]);
@@ -95,7 +111,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     setSale(null);
   };
   return (
-    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen }}>
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts }}>
       {children}
     </OrderContext>
   );
