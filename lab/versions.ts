@@ -10,6 +10,7 @@ export const FEATURES = {
   layout: "Two boxes: the menu, and the order beside it.",
   base: "Browser defaults reset; plain background and padding.",
   color: "The palette as variables: background, three text tones, one accent.",
+  font: "One font, three sizes: title, body, small.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -59,6 +60,15 @@ export const VERSIONS: Version[] = [
     what: "The mockup's palette as CSS variables, on the till's root. Background and text now use them.",
     why: "One place per color. Change --accent once and every button follows; a hex inside a component never would.",
     check: ["search the components for # or rgb: nothing found", "change --accent in color.css: everything accent changes"],
+  },
+  {
+    id: "v05",
+    extends: "v04",
+    add: ["font"],
+    title: "Font",
+    what: "One font for the whole till and three sizes as variables: a title, the body, and small print.",
+    why: "Three sizes force a choice for every piece of text, and that choice is the hierarchy. Ten sizes is no hierarchy.",
+    check: ["every font-size in the till uses var(--fs-\u2026)", "the heading reads as the title at a glance"],
   },
 ];
 

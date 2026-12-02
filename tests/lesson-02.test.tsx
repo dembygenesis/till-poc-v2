@@ -22,4 +22,10 @@ describe("lesson 2 · the look", () => {
     const offenders = components().filter((f) => /#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
   });
+
+  it("success-v05-one-font-three-sizes", () => {
+    const text = css("font");
+    expect(text).toContain('[data-f~="font"]');
+    defines(text, "--font", "--fs-title", "--fs-body", "--fs-small");
+  });
 });
