@@ -46,6 +46,7 @@ export const FEATURES = {
   receiptDetail: "A receipt in full: lines, total, payment, change.",
   printer: "Print a receipt; set the printer up the first time.",
   shift: "The Shifts tab: opening cash, sales, expected cash.",
+  closeShift: "Close the shift: count the drawer, see the difference.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -419,6 +420,15 @@ export const VERSIONS: Version[] = [
     what: "The Shifts tab shows the open shift: the cash it opened with, its sales, and the cash the drawer should hold: the opening float plus every peso of cash taken.",
     why: "Expected cash is computed from the receipts, never typed. Only cash counts: a GCash sale is not in the drawer, and a split counts only its cash part.",
     check: ["a \u20b1170 cash sale: expected \u20b11,170", "a GCash sale adds to Sales but not to expected cash"],
+  },
+  {
+    id: "v41",
+    extends: "v40",
+    add: ["closeShift"],
+    title: "Close shift",
+    what: "Close Shift asks for the counted cash and shows it against the expected cash: over, short, or exact. Closing ends the shift, and the top bar says Shift: Closed.",
+    why: "The difference is the point of closing, so it is computed in front of the cashier, never typed in: a typed difference is whatever someone says it is.",
+    check: ["counted \u20b11,150 against \u20b11,170: \u20b120 short", "after closing: Shift: Closed in the top bar"],
   },
 ];
 

@@ -1,0 +1,18 @@
+/* v41 · closing: expected, counted, and the difference between them. */
+.till[data-f~="closeShift"] .close-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+.till[data-f~="closeShift"] .close-diff {
+  color: var(--text-primary);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+.till[data-f~="closeShift"] .shift-closed {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+}
+.till[data-f~="closeShift"] .shift-card .complete {
+  margin-top: var(--space-4);
+}

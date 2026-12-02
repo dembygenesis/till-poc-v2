@@ -41,4 +41,12 @@ describe("lesson 12 · shifts", () => {
     expect(shifts().getByTestId("shift-sales")).toHaveTextContent("1 sale · ₱170");
     expect(shifts().getByTestId("expected-cash")).toHaveTextContent("₱1,170");
   });
+
+  it("success-v41-closing-counts-the-drawer-and-computes-the-difference", async () => {
+    const user = await sellThenShifts("v41");
+    const close = await closeWith(user, "1150");
+    expect(close.getByTestId("cash-difference")).toHaveTextContent("₱20 short");
+    await user.click(close.getByRole("button", { name: "Close Shift" }));
+    expect(screen.getByRole("banner")).toHaveTextContent("Shift: Closed");
+  });
 });

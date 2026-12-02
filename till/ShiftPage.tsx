@@ -1,17 +1,22 @@
 "use client";
 
+import { useState } from "react";
+import { useFeature } from "@/lab/features";
+import { CloseShift } from "./CloseShift";
 import { peso } from "./money";
-import { cashIn, shiftReceipts, useOrder } from "./order";
+import { expectedCash, shiftReceipts, useOrder } from "./order";
 
 // v40 · the open shift: what it started with, what it sold, and the cash the
 // drawer should hold now. Expected cash is computed, never typed.
 export function ShiftPage() {
   const order = useOrder();
+  const closes = useFeature("closeShift");
+  const [closing, setClosing] = useState(false);
   if (!order) return null;
   const { shift } = order;
   const sales = shiftReceipts(order.receipts, shift);
   const sold = sales.reduce((sum, r) => sum + r.sale.total, 0);
-  const expected = shift.openingCash + sales.reduce((sum, r) => sum + cashIn(r.sale), 0);
+  const expected = expectedCash(order.receipts, shift);
   return (
     <div className="shift">
       <article className="shift-card" aria-label={`Shift #${shift.id}`}>
@@ -31,7 +36,23 @@ export function ShiftPage() {
           <span>Expected cash</span>
           <span data-testid="expected-cash">{peso(expected)}</span>
         </p>
+        {closes && shift.open && (
+          <button type="button" className="primary complete" onClick={() => setClosing(true)}>
+            Close Shift
+          </button>
+        )}
+        {closes && !shift.open && <p className="shift-closed">Shift closed.</p>}
       </article>
+      {closing && (
+        <CloseShift
+          expected={expected}
+          onClose={(counted) => {
+            order.closeShift(counted);
+            setClosing(false);
+          }}
+          onCancel={() => setClosing(false)}
+        />
+      )}
     </div>
   );
 }

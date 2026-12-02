@@ -73,7 +73,24 @@ type Order = {
   printer: Printer | null;
   setPrinter: (p: Printer) => void;
   shift: Shift;
+  closeShift: (counted: number) => void;
+  history: ClosedShift[];
 };
+
+// v41 · a closed shift: what the drawer should have held, and what was counted.
+export type ClosedShift = Shift & { closedAt: string; expected: number; counted: number };
+
+// The cash a shift's drawer should hold: its float plus the cash it took.
+export function expectedCash(receipts: Receipt[], shift: Shift): number {
+  return shift.openingCash + shiftReceipts(receipts, shift).reduce((sum, r) => sum + cashIn(r.sale), 0);
+}
+
+// Counted against expected, in words: over, short, or exact.
+export function difference(counted: number, expected: number): string {
+  const d = counted - expected;
+  if (d === 0) return "Exact";
+  return `₱${Math.abs(d).toLocaleString("en-PH")} ${d > 0 ? "over" : "short"}`;
+}
 
 // v40 · the cashier's shift: when it opened and the cash it started with.
 export type Shift = { id: number; openedAt: string; openingCash: number; open: boolean };
@@ -111,7 +128,13 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [nextTicket, setNextTicket] = useState(1);
   const [receipts, setReceipts] = useState<Receipt[]>([]);
   const [printer, setPrinter] = useState<Printer | null>(null);
-  const [shift] = useState<Shift>(() => ({ id: 1, openedAt: new Date().toISOString(), openingCash: OPENING_CASH, open: true }));
+  const [shift, setShift] = useState<Shift>(() => ({ id: 1, openedAt: new Date().toISOString(), openingCash: OPENING_CASH, open: true }));
+  const [history, setHistory] = useState<ClosedShift[]>([]);
+  const closeShift = (counted: number) => {
+    const closed = { ...shift, open: false, closedAt: new Date().toISOString(), expected: expectedCash(receipts, shift), counted };
+    setHistory((h) => [closed, ...h]);
+    setShift(closed);
+  };
   const complete = (s: Sale) => {
     setSale(s);
     const sold = lines.map((l) => ({ key: l.key, name: lineName(l.item), note: lineNote(l), qty: l.qty, price: linePrice(l) }));
@@ -137,7 +160,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     setSale(null);
   };
   return (
-    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts, printer, setPrinter, shift }}>
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts, printer, setPrinter, shift, closeShift, history }}>
       {children}
     </OrderContext>
   );
