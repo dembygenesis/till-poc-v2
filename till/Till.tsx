@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { Feature, useFeature, useFeatures } from "@/lab/features";
 import { Menu } from "./Menu";
 import { OrderProvider } from "./order";
 import { OrderPanel } from "./OrderPanel";
+import { ThemePanel, type Mode, type Palette } from "./ThemePanel";
 import { TabBar } from "./TabBar";
 import { TopBar } from "./TopBar";
 import "./styles/layout.css";
@@ -30,6 +32,7 @@ import "./styles/payment.css";
 import "./styles/cash.css";
 import "./styles/change.css";
 import "./styles/completed.css";
+import "./styles/themes.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -37,8 +40,16 @@ export function Till() {
   const features = useFeatures();
   const layout = useFeature("layout");
   const cart = useFeature("cart");
+  const themed = useFeature("themes");
+  const [palette, setPalette] = useState<Palette>("sage");
+  const [mode, setMode] = useState<Mode>("light");
   return (
-    <main className="till" data-f={[...features].join(" ")}>
+    <main
+      className="till"
+      data-f={[...features].join(" ")}
+      data-palette={themed ? palette : undefined}
+      data-mode={themed ? mode : undefined}
+    >
       {layout ? (
         <OrderProvider>
           <Feature name="topBar">
@@ -53,6 +64,7 @@ export function Till() {
           <aside className="order" aria-label="Order">
             {cart ? <OrderPanel /> : "Order"}
           </aside>
+          {themed && <ThemePanel palette={palette} mode={mode} onPalette={setPalette} onMode={setMode} />}
         </OrderProvider>
       ) : (
         <Feature name="page">

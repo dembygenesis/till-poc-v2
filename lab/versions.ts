@@ -34,6 +34,7 @@ export const FEATURES = {
   cash: "Cash: an amount tendered, or a quick amount.",
   change: "Change or short, and Complete waits for enough.",
   completed: "Complete shows the sale, New Order clears the till.",
+  themes: "Four palettes and a dark mode.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -299,6 +300,15 @@ export const VERSIONS: Version[] = [
     what: "Complete Order shows the sale: total, tendered and, biggest, the change to hand back. New Order clears the lines and returns to the cart.",
     why: "After the sale, the cashier needs one number: the change. Everything else on the screen gets out of its way.",
     check: ["\u20b1200 for a \u20b1170 order: the dialog shows \u20b130", "New Order: an empty cart, Orders tab"],
+  },
+  {
+    id: "v29",
+    extends: "v28",
+    add: ["themes"],
+    title: "Themes",
+    what: "A theme panel at the bottom: Sage, Lavender, Ocean, Stone, and a dark mode switch. Each theme is a block of variables; no component changes.",
+    why: "This is what v04 paid for. Because every color is a variable, a whole theme is a few lines in one file.",
+    check: ["switch palettes: buttons, prices and tabs all follow", "dark mode: every surface still reads, nothing stays white"],
   },
 ];
 
