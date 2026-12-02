@@ -19,6 +19,7 @@ export const FEATURES = {
   states: "Cards show sold out, low stock and sizes.",
   topBar: "The top bar: staff, order number, shift.",
   tabs: "Tabs: Orders, Tickets, Shifts, Receipts.",
+  search: "A search box above the menu.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -149,6 +150,15 @@ export const VERSIONS: Version[] = [
     what: "Four tabs under the top bar. Orders is selected and pressed in; Tickets and Receipts carry a count.",
     why: "The till is four places. Showing all four now fixes where they go, even before three of them work.",
     check: ["Orders looks pressed, the others raised", "a screen reader hears a tab list, not four buttons"],
+  },
+  {
+    id: "v14",
+    extends: "v13",
+    add: ["search"],
+    title: "Search box",
+    what: "A search box above the cards, pressed into the page. Typing does nothing yet.",
+    why: "Look before behaviour: the box gets its place and its look now, and its job in v20, so each change is one thing.",
+    check: ["it looks pressed in, the cards look raised", "tab reaches it before the first card"],
   },
 ];
 

@@ -18,4 +18,10 @@ describe("lesson 4 · placing them", () => {
     expect(screen.getByRole("tab", { name: /Orders/ })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: /Tickets/ })).toHaveAttribute("aria-selected", "false");
   });
+
+  it("success-v14-a-search-box-above-the-menu", () => {
+    renderVersion("v14");
+    const menu = screen.getByRole("region", { name: "Menu" });
+    expect(within(menu).getByRole("searchbox", { name: "Search menu items" })).toBeInTheDocument();
+  });
 });

@@ -1,0 +1,18 @@
+/* v14 · the search box is pressed into the page, not raised out of it. */
+.till[data-f~="search"] .search {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-inset);
+}
+.till[data-f~="search"] .search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: var(--text-primary);
+}
+.till[data-f~="search"] .search input::placeholder {
+  color: var(--text-muted);
+}

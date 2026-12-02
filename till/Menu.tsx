@@ -1,8 +1,9 @@
 "use client";
 
 import { MENU } from "@/data/menu";
-import { useFeature } from "@/lab/features";
+import { Feature, useFeature } from "@/lab/features";
 import { MenuCard } from "./MenuCard";
+import { SearchBox } from "./SearchBox";
 import { tiles } from "./tiles";
 
 // v08 · one card, every value written into it. The next version takes the
@@ -18,6 +19,17 @@ function HardCodedCard() {
 }
 
 export function Menu() {
+  return (
+    <>
+      <Feature name="search">
+        <SearchBox />
+      </Feature>
+      <MenuItems />
+    </>
+  );
+}
+
+function MenuItems() {
   const card = useFeature("card");
   const fromData = useFeature("cardData");
   const grid = useFeature("grid");
