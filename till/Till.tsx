@@ -48,6 +48,7 @@ import "./styles/printer.css";
 import "./styles/shift.css";
 import "./styles/close-shift.css";
 import "./styles/pin.css";
+import "./styles/shift-history.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].

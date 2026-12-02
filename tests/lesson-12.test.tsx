@@ -65,4 +65,15 @@ describe("lesson 12 · shifts", () => {
     const close = await closeWith(user, "1170", "1234");
     expect(close.getByTestId("cash-difference")).toHaveTextContent("Exact");
   });
+
+  it("success-v43-a-closed-shift-goes-to-history-and-a-new-one-opens", async () => {
+    const user = await sellThenShifts("v43");
+    const close = await closeWith(user, "1190", "1234");
+    await user.click(close.getByRole("button", { name: "Close Shift" }));
+    const past = shifts().getByRole("article", { name: "Shift #1" });
+    expect(past).toHaveTextContent("₱20 over");
+    await user.click(shifts().getByRole("button", { name: "Open Shift" }));
+    expect(screen.getByRole("banner")).toHaveTextContent("Shift: Open");
+    expect(shifts().getByTestId("shift-sales")).toHaveTextContent("0 sales · ₱0");
+  });
 });

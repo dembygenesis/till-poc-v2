@@ -48,6 +48,7 @@ export const FEATURES = {
   shift: "The Shifts tab: opening cash, sales, expected cash.",
   closeShift: "Close the shift: count the drawer, see the difference.",
   pin: "An admin PIN before closing the shift.",
+  shiftHistory: "Closed shifts go to history; Open Shift starts the next.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -439,6 +440,15 @@ export const VERSIONS: Version[] = [
     what: "Close Shift asks for the admin PIN first. A wrong PIN says Wrong PIN and goes no further; the right one opens the close.",
     why: "Gate the action, not the page: the cashier sees the shift, only an admin closes it. Here the PIN is in the code; a real till checks it on the server.",
     check: ["0000: Wrong PIN, no close dialog", "1234: the close dialog opens"],
+  },
+  {
+    id: "v43",
+    extends: "v42",
+    add: ["shiftHistory"],
+    title: "Shift history",
+    what: "A closed shift moves to the history below, with what was expected, what was counted, and the difference. Open Shift starts the next one from the float, with no sales yet.",
+    why: "A closed shift is a record, kept as it was closed. The next shift's sales are the receipts since it opened, computed, so nothing has to be reset by hand.",
+    check: ["close with \u20b11,190 against \u20b11,170: history says \u20b120 over", "Open Shift: Shift: Open, 0 sales"],
   },
 ];
 

@@ -75,6 +75,7 @@ type Order = {
   shift: Shift;
   closeShift: (counted: number) => void;
   history: ClosedShift[];
+  openShift: () => void;
 };
 
 // v41 · a closed shift: what the drawer should have held, and what was counted.
@@ -135,6 +136,8 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     setHistory((h) => [closed, ...h]);
     setShift(closed);
   };
+  // v43 · the next shift starts from the float; its sales start from now.
+  const openShift = () => setShift({ id: shift.id + 1, openedAt: new Date().toISOString(), openingCash: OPENING_CASH, open: true });
   const complete = (s: Sale) => {
     setSale(s);
     const sold = lines.map((l) => ({ key: l.key, name: lineName(l.item), note: lineNote(l), qty: l.qty, price: linePrice(l) }));
@@ -160,7 +163,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     setSale(null);
   };
   return (
-    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts, printer, setPrinter, shift, closeShift, history }}>
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts, printer, setPrinter, shift, closeShift, history, openShift }}>
       {children}
     </OrderContext>
   );

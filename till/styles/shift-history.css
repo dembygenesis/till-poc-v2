@@ -1,0 +1,16 @@
+/* v43 · past shifts, quieter than the current one. */
+.till[data-f~="shiftHistory"] .shift-past {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-inset);
+  font-size: var(--fs-small);
+}
+.till[data-f~="shiftHistory"] .shift-past p {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.till[data-f~="shiftHistory"] .shift-past b {
+  color: var(--text-primary);
+}
