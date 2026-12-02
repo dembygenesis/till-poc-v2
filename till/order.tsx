@@ -47,3 +47,9 @@ export function useOrder(): Order | null {
 export function lineName(item: MenuItem): string {
   return item.groupId === null ? item.name : `${item.name} (${item.variant})`;
 }
+
+// The total is computed from the lines every render, never stored: a stored
+// total is a second copy of the lines that can disagree with them.
+export function total(lines: Line[]): number {
+  return lines.reduce((sum, l) => sum + l.item.price * l.qty, 0);
+}

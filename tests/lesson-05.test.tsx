@@ -29,4 +29,13 @@ describe("lesson 5 · it responds", () => {
     await user.click(order().getByRole("button", { name: "Less Croissant" }));
     expect(lines()).toHaveLength(0);
   });
+
+  it("success-v19-the-total-is-computed-from-the-lines", async () => {
+    renderVersion("v19");
+    const user = userEvent.setup();
+    await user.click(menu().getByRole("button", { name: /Croissant/ }));
+    await user.click(menu().getByRole("button", { name: /Croissant/ }));
+    await user.click(menu().getByRole("button", { name: /Lemon Soda/ }));
+    expect(order().getByTestId("total")).toHaveTextContent("₱435");
+  });
 });

@@ -24,6 +24,7 @@ export const FEATURES = {
   cart: "The cart panel: lines, total, Save Ticket and Checkout.",
   addToCart: "Tapping a card adds it to the order.",
   quantity: "\u2212 and + on each line; zero removes it.",
+  total: "The total, computed from the lines.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -199,6 +200,15 @@ export const VERSIONS: Version[] = [
     what: "Each line gets \u2212 and +. Taking a line to zero removes it.",
     why: "The rule lives in the reducer, not the button: zero removes the line however the quantity got there.",
     check: ["\u2212 on a line of 1 removes it", "each button's label names its line, for a screen reader"],
+  },
+  {
+    id: "v19",
+    extends: "v18",
+    add: ["total"],
+    title: "Total",
+    what: "The total is the sum of each line's price times its quantity, computed every time the cart renders.",
+    why: "Never store what you can compute. A total in its own state is a second copy of the lines, and one missed update makes them disagree.",
+    check: ["add, change quantities, remove: the total is always right", "there is no useState for the total anywhere"],
   },
 ];
 

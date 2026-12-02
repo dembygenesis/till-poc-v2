@@ -1,7 +1,7 @@
 import { SESSION } from "@/data/session";
 import { useFeature } from "@/lab/features";
 import { peso } from "./money";
-import { lineName, useOrder } from "./order";
+import { lineName, total, useOrder } from "./order";
 
 // v16 · the cart panel, styled against the mockup's sample order. The lines are
 // fixed: v17 replaces them with what the cashier taps.
@@ -12,13 +12,15 @@ const SAMPLE = [
 
 export function Cart() {
   const live = useFeature("addToCart");
+  const computed = useFeature("total");
+  const lines = useOrder()?.lines ?? [];
   return (
     <div className="cart">
       <h2>Order #{SESSION.order}</h2>
       {live ? <LiveLines /> : <SampleLines />}
       <div className="cart-total">
         <span>Total</span>
-        <span data-testid="total">{live ? "—" : peso(425)}</span>
+        <span data-testid="total">{computed ? peso(total(lines)) : live ? "—" : peso(425)}</span>
       </div>
       <div className="cart-actions">
         <button type="button">Save Ticket</button>
