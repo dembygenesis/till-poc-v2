@@ -12,8 +12,10 @@ const SAMPLE = [
 
 export function Cart() {
   const live = useFeature("addToCart");
+  const pays = useFeature("payment");
+  const order = useOrder();
   const computed = useFeature("total");
-  const lines = useOrder()?.lines ?? [];
+  const lines = order?.lines ?? [];
   return (
     <div className="cart">
       <h2>Order #{SESSION.order}</h2>
@@ -27,7 +29,12 @@ export function Cart() {
       </div>
       <div className="cart-actions">
         <button type="button">Save Ticket</button>
-        <button type="button" className="primary">
+        <button
+          type="button"
+          className="primary"
+          disabled={pays && lines.length === 0}
+          onClick={pays && order ? () => order.setStage("payment") : undefined}
+        >
           Checkout
         </button>
       </div>

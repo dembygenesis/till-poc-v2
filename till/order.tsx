@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useReducer, type Dispatch } from "react";
+import { createContext, useContext, useReducer, useState, type Dispatch } from "react";
 import type { MenuItem } from "@/data/menu";
 import type { Option } from "@/data/modifiers";
 
@@ -38,13 +38,17 @@ function reduce(lines: Line[], action: Action): Line[] {
   }
 }
 
-type Order = { lines: Line[]; dispatch: Dispatch<Action> };
+// v25 · where the order is: being built, or being paid for.
+export type Stage = "cart" | "payment";
+
+type Order = { lines: Line[]; dispatch: Dispatch<Action>; stage: Stage; setStage: (s: Stage) => void };
 
 const OrderContext = createContext<Order | null>(null);
 
 export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [lines, dispatch] = useReducer(reduce, []);
-  return <OrderContext value={{ lines, dispatch }}>{children}</OrderContext>;
+  const [stage, setStage] = useState<Stage>("cart");
+  return <OrderContext value={{ lines, dispatch, stage, setStage }}>{children}</OrderContext>;
 }
 
 // useOrder is null outside a till: a card rendered on its own adds to nothing.

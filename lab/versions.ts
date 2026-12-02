@@ -30,6 +30,7 @@ export const FEATURES = {
   modifiers: "Tapping an item opens its choices: size, milk, add-ons.",
   required: "A required choice, and the item's live total.",
   lineMods: "The choices go on the order line and into its price.",
+  payment: "Checkout swaps the cart for the payment panel.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -259,6 +260,15 @@ export const VERSIONS: Version[] = [
     what: "Add to Order now keeps the choices: the line shows what is not the default (Oat Milk (+25)), its price includes them, and the same drink with other choices is its own line.",
     why: "A line is an item plus its options, so its key is both. Keyed by the item alone, an oat-milk latte would add quantity to a whole-milk one.",
     check: ["Matcha with Oat Milk, then a plain Matcha: two lines", "the oat line costs \u20b1205", "defaults (Whole Milk, 100%) are not listed"],
+  },
+  {
+    id: "v25",
+    extends: "v24",
+    add: ["payment"],
+    title: "Payment panel",
+    what: "Checkout replaces the cart with payment in the same panel: the lines in short and the total. Back to cart returns to the cart exactly as it was. Checkout waits for a first line.",
+    why: "Where the order is (being built or being paid) is one more piece of state in the order's owner. The cart is not thrown away, so going back loses nothing.",
+    check: ["Checkout on an empty order does nothing", "Back to cart: every line still there"],
   },
 ];
 

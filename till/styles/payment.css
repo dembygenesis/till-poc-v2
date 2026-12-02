@@ -1,0 +1,40 @@
+/* v25 · payment takes the cart's place; Checkout waits for a first line. */
+.till[data-f~="payment"] .cart-actions .primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.till[data-f~="payment"] .payment {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--space-4);
+}
+.till[data-f~="payment"] .payment-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.till[data-f~="payment"] .link {
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--accent);
+  cursor: pointer;
+}
+.till[data-f~="payment"] .pay-summary p,
+.till[data-f~="payment"] .pay-total {
+  display: flex;
+  justify-content: space-between;
+}
+.till[data-f~="payment"] .pay-summary {
+  font-size: var(--fs-small);
+}
+.till[data-f~="payment"] .pay-total {
+  color: var(--text-primary);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+.till[data-f~="payment"] .pay-total span:last-child {
+  color: var(--accent);
+}

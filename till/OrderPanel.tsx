@@ -1,0 +1,13 @@
+"use client";
+
+import { useFeature } from "@/lab/features";
+import { Cart } from "./Cart";
+import { useOrder } from "./order";
+import { Payment } from "./Payment";
+
+// The right-hand panel shows the cart, or, once Checkout is pressed, payment.
+export function OrderPanel() {
+  const pays = useFeature("payment");
+  const stage = useOrder()?.stage;
+  return pays && stage === "payment" ? <Payment /> : <Cart />;
+}

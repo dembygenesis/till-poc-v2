@@ -1,0 +1,27 @@
+import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { renderVersion } from "./render";
+
+const menu = () => within(screen.getByRole("region", { name: "Menu" }));
+const order = () => within(screen.getByRole("complementary", { name: "Order" }));
+
+// A croissant (₱170) on the order, then Checkout.
+async function checkout(version: string) {
+  renderVersion(version);
+  const user = userEvent.setup();
+  await user.click(menu().getByRole("button", { name: /Croissant/ }));
+  await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Add to Order" }));
+  await user.click(order().getByRole("button", { name: "Checkout" }));
+  return user;
+}
+
+describe("lesson 7 · payment", () => {
+  it("success-v25-checkout-swaps-the-cart-for-payment-and-back-keeps-the-cart", async () => {
+    const user = await checkout("v25");
+    expect(order().getByRole("heading", { name: "Payment" })).toBeInTheDocument();
+    expect(order().getByTestId("pay-total")).toHaveTextContent("₱170");
+    await user.click(order().getByRole("button", { name: "Back to cart" }));
+    expect(order().getAllByRole("listitem")[0]).toHaveTextContent("Croissant");
+  });
+});
