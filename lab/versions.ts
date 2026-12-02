@@ -8,6 +8,7 @@
 export const FEATURES = {
   page: "A page that says Till.",
   layout: "Two boxes: the menu, and the order beside it.",
+  base: "Browser defaults reset; plain background and padding.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -39,6 +40,15 @@ export const VERSIONS: Version[] = [
     what: "Two boxes side by side: the menu takes the space, the order keeps a fixed width.",
     why: "Decide where things go before how they look. Outlines make the boxes visible while they are empty.",
     check: ["resize the window: the order box keeps its width", "the menu box takes the rest"],
+  },
+  {
+    id: "v03",
+    extends: "v02",
+    add: ["base"],
+    title: "Base styles",
+    what: "Reset the browser's margins, size boxes by their border, give each box padding.",
+    why: "A clean base means every later style is the only style: nothing from the browser leaks in.",
+    check: ["no white gap around the page", "both boxes have the same padding"],
   },
 ];
 

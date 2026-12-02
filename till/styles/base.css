@@ -1,0 +1,17 @@
+/* v03 · a clean base: nothing from the browser leaks into later styles. */
+.till[data-f~="base"],
+.till[data-f~="base"] *,
+.till[data-f~="base"] *::before,
+.till[data-f~="base"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.till[data-f~="base"] {
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+  background: #fff;
+}
+.till[data-f~="base"] > .menu,
+.till[data-f~="base"] > .order {
+  padding: 16px;
+}

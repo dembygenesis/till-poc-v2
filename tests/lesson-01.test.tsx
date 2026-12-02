@@ -14,4 +14,11 @@ describe("lesson 1 · the page", () => {
     expect(screen.getByRole("region", { name: "Menu" })).toBeInTheDocument();
     expect(screen.getByRole("complementary", { name: "Order" })).toBeInTheDocument();
   });
+
+  it("success-v03-base-styles-reset-the-browser-defaults", () => {
+    const css = readFileSync("till/styles/base.css", "utf8");
+    expect(css).toContain('[data-f~="base"]');
+    expect(css).toMatch(/box-sizing:\s*border-box/);
+    expect(css).toMatch(/margin:\s*0/);
+  });
 });
