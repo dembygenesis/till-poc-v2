@@ -45,6 +45,7 @@ export const FEATURES = {
   receipts: "Every completed sale is listed under Receipts.",
   receiptDetail: "A receipt in full: lines, total, payment, change.",
   printer: "Print a receipt; set the printer up the first time.",
+  shift: "The Shifts tab: opening cash, sales, expected cash.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -409,6 +410,15 @@ export const VERSIONS: Version[] = [
     what: "Print on a receipt sends it to the device's printer. The first time there is none, so Printer setup asks for a name, the paper width and the connection; a network printer also needs its IP.",
     why: "Ask only when needed, and only what is needed: the IP field appears for a network printer, and Save waits until the setup is complete.",
     check: ["first Print: the setup opens", "Network: an IP field appears; Save waits for it", "second Print: Sent to <name>"],
+  },
+  {
+    id: "v40",
+    extends: "v39",
+    add: ["shift"],
+    title: "Shift",
+    what: "The Shifts tab shows the open shift: the cash it opened with, its sales, and the cash the drawer should hold: the opening float plus every peso of cash taken.",
+    why: "Expected cash is computed from the receipts, never typed. Only cash counts: a GCash sale is not in the drawer, and a split counts only its cash part.",
+    check: ["a \u20b1170 cash sale: expected \u20b11,170", "a GCash sale adds to Sales but not to expected cash"],
   },
 ];
 

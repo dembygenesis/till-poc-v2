@@ -34,7 +34,15 @@ export function SplitPay({ due, methods }: { due: number; methods: string[] }) {
         type="button"
         className="primary complete"
         disabled={!covered}
-        onClick={() => order?.complete({ total: due, tendered: paid, change: -remaining, method: "Split" })}
+        onClick={() =>
+          order?.complete({
+            total: due,
+            tendered: paid,
+            change: -remaining,
+            method: "Split",
+            cash: (Number(parts.Cash) || 0) + remaining,
+          })
+        }
       >
         Complete Split Payment
       </button>

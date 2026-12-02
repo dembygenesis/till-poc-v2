@@ -1,0 +1,27 @@
+/* v40 · the shift card; expected cash is the number that matters. */
+.till[data-f~="shift"] .shift {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 480px;
+}
+.till[data-f~="shift"] .shift-card {
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-raised);
+}
+.till[data-f~="shift"] .shift-card p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+.till[data-f~="shift"] .shift-expected {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--shadow-dark);
+  color: var(--text-primary);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+.till[data-f~="shift"] .shift-expected span:last-child {
+  color: var(--accent);
+}

@@ -49,7 +49,14 @@ function reduce(lines: Line[], action: Action): Line[] {
 export type Stage = "cart" | "payment";
 
 // v28 · a finished sale: what was due, what was handed over, the change.
-export type Sale = { total: number; tendered: number; change: number; method?: string };
+export type Sale = { total: number; tendered: number; change: number; method?: string; cash?: number };
+
+// v40 · how much of a sale stayed in the drawer as cash: all of a cash sale,
+// the cash part of a split (less its change), none of a wallet payment.
+export function cashIn(sale: Sale): number {
+  if ((sale.method ?? "Cash") === "Cash") return sale.total;
+  return sale.cash ?? 0;
+}
 
 type Order = {
   lines: Line[];
@@ -65,7 +72,16 @@ type Order = {
   receipts: Receipt[];
   printer: Printer | null;
   setPrinter: (p: Printer) => void;
+  shift: Shift;
 };
+
+// v40 · the cashier's shift: when it opened and the cash it started with.
+export type Shift = { id: number; openedAt: string; openingCash: number; open: boolean };
+
+// The sales of a shift are the receipts since it opened.
+export function shiftReceipts(receipts: Receipt[], shift: Shift): Receipt[] {
+  return receipts.filter((r) => r.at >= shift.openedAt);
+}
 
 // v39 · the receipt printer, set up once for the device.
 export type Printer = { name: string; paper: "58mm" | "80mm"; connection: "USB" | "Network"; ip: string };
@@ -84,6 +100,9 @@ export type Ticket = { id: number; lines: Line[] };
 
 const OrderContext = createContext<Order | null>(null);
 
+// The float a shift starts with, until a later series reads it from the device.
+const OPENING_CASH = 1000;
+
 export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [lines, dispatch] = useReducer(reduce, []);
   const [stage, setStage] = useState<Stage>("cart");
@@ -92,6 +111,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [nextTicket, setNextTicket] = useState(1);
   const [receipts, setReceipts] = useState<Receipt[]>([]);
   const [printer, setPrinter] = useState<Printer | null>(null);
+  const [shift] = useState<Shift>(() => ({ id: 1, openedAt: new Date().toISOString(), openingCash: OPENING_CASH, open: true }));
   const complete = (s: Sale) => {
     setSale(s);
     const sold = lines.map((l) => ({ key: l.key, name: lineName(l.item), note: lineNote(l), qty: l.qty, price: linePrice(l) }));
@@ -117,7 +137,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     setSale(null);
   };
   return (
-    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts, printer, setPrinter }}>
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts, printer, setPrinter, shift }}>
       {children}
     </OrderContext>
   );
