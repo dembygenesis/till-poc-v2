@@ -37,6 +37,7 @@ export const FEATURES = {
   themes: "Four palettes and a dark mode.",
   phone: "The phone layout: one column, the order as a sheet.",
   gcash: "GCash: a QR to scan and a confirm.",
+  mayaBank: "Maya and Bank: two more wallets, no new component.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -329,6 +330,15 @@ export const VERSIONS: Version[] = [
     what: "A second payment method. GCash shows the amount, a QR to scan, and Confirm GCash Payment, which completes the sale for the exact amount.",
     why: "A method is one entry in a list plus a view. Cash keeps its amount and change; a wallet is always exact, so it has no change to show.",
     check: ["Cash still works as before", "GCash: \u20b10 change on the completed sale"],
+  },
+  {
+    id: "v32",
+    extends: "v31",
+    add: ["mayaBank"],
+    title: "Maya and Bank",
+    what: "Maya and Bank join the methods. Both reuse the GCash view: the only change is two names in the list.",
+    why: "Three wallets, one component. When the second one arrived, it went into a list and a prop, not into a copy of the first.",
+    check: ["Maya and Bank show their own QR label and confirm", "the diff for this version is one line in useMethods"],
   },
 ];
 

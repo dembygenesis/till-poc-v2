@@ -27,4 +27,12 @@ describe("lesson 9 · other payments", () => {
     await user.click(order().getByRole("button", { name: "Confirm GCash Payment" }));
     expect(within(screen.getByRole("dialog", { name: "Order complete" })).getByTestId("sale-change")).toHaveTextContent("₱0");
   });
+
+  it("success-v32-maya-and-bank-are-the-same-view", async () => {
+    const user = await checkout("v32");
+    expect(methods().getAllByRole("button").map((b) => b.textContent)).toEqual(["Cash", "GCash", "Maya", "Bank"]);
+    await user.click(methods().getByRole("button", { name: "Bank" }));
+    expect(order().getByText("Bank QR")).toBeInTheDocument();
+    expect(order().getByRole("button", { name: "Confirm Bank Payment" })).toBeInTheDocument();
+  });
 });

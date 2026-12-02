@@ -116,5 +116,6 @@ function Settle({ due, tendered }: { due: number; tendered: number }) {
 // version adds is one entry here and, for a wallet, no new component.
 function useMethods(): string[] {
   const gcash = useFeature("gcash");
-  return ["Cash", ...(gcash ? ["GCash"] : [])];
+  const more = useFeature("mayaBank");
+  return ["Cash", ...(gcash ? ["GCash"] : []), ...(more ? ["Maya", "Bank"] : [])];
 }
