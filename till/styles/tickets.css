@@ -1,0 +1,33 @@
+/* v35 · a tab's own page spans both columns; tickets are raised cards. */
+.till[data-f~="ticketList"] .tab-page {
+  grid-column: 1 / -1;
+  padding: var(--space-5);
+}
+.till[data-f~="ticketList"] .tab-empty {
+  color: var(--text-muted);
+}
+.till[data-f~="ticketList"] .ticket-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+.till[data-f~="ticketList"] .ticket {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-raised);
+}
+.till[data-f~="ticketList"] .ticket header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-2);
+}
+.till[data-f~="ticketList"] .ticket-total {
+  color: var(--accent);
+  font-weight: 700;
+}
+.till[data-f~="ticketList"] .ticket ul {
+  list-style: none;
+  padding: 0;
+  font-size: var(--fs-small);
+}

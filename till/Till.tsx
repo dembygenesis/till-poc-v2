@@ -8,6 +8,7 @@ import { OrderPanel } from "./OrderPanel";
 import { PhoneOrderButton } from "./PhoneOrderButton";
 import { ThemePanel, type Mode, type Palette } from "./ThemePanel";
 import { TabBar } from "./TabBar";
+import { TicketList } from "./TicketList";
 import { TopBar } from "./TopBar";
 import "./styles/layout.css";
 import "./styles/base.css";
@@ -37,6 +38,7 @@ import "./styles/themes.css";
 import "./styles/phone.css";
 import "./styles/gcash.css";
 import "./styles/split.css";
+import "./styles/tickets.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -49,6 +51,9 @@ export function Till() {
   const [mode, setMode] = useState<Mode>("light");
   const phone = useFeature("phone");
   const [orderOpen, setOrderOpen] = useState(false);
+  const switches = useFeature("ticketList");
+  const [tab, setTab] = useState("Orders");
+  const onOrders = !switches || tab === "Orders";
   return (
     <main
       className="till"
@@ -62,14 +67,22 @@ export function Till() {
             <TopBar />
           </Feature>
           <Feature name="tabs">
-            <TabBar />
+            {switches ? <TabBar selected={tab} onSelect={setTab} /> : <TabBar />}
           </Feature>
-          <section className="menu" aria-label="Menu">
-            <Menu />
-          </section>
-          <aside className="order" aria-label="Order" data-open={phone ? orderOpen : undefined}>
-            {cart ? <OrderPanel /> : "Order"}
-          </aside>
+          {onOrders ? (
+            <>
+              <section className="menu" aria-label="Menu">
+                <Menu />
+              </section>
+              <aside className="order" aria-label="Order" data-open={phone ? orderOpen : undefined}>
+                {cart ? <OrderPanel /> : "Order"}
+              </aside>
+            </>
+          ) : (
+            <section className="tab-page" aria-label={tab}>
+              {tab === "Tickets" ? <TicketList /> : <p className="tab-empty">Nothing here yet.</p>}
+            </section>
+          )}
           {phone && <PhoneOrderButton open={orderOpen} onToggle={() => setOrderOpen((o) => !o)} />}
           {themed && <ThemePanel palette={palette} mode={mode} onPalette={setPalette} onMode={setMode} />}
         </OrderProvider>

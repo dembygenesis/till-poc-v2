@@ -23,4 +23,14 @@ describe("lesson 10 · tickets", () => {
     expect(order().queryAllByRole("listitem")).toHaveLength(0);
     expect(tab("Tickets")).toHaveTextContent("1");
   });
+
+  it("success-v35-the-tickets-tab-lists-parked-orders", async () => {
+    const user = await park("v35");
+    await user.click(tab("Tickets"));
+    expect(tab("Tickets")).toHaveAttribute("aria-selected", "true");
+    const list = within(screen.getByRole("region", { name: "Tickets" }));
+    const ticket = list.getByRole("article", { name: "Ticket #1" });
+    expect(ticket).toHaveTextContent("Croissant");
+    expect(ticket).toHaveTextContent("₱170");
+  });
 });

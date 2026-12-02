@@ -40,6 +40,7 @@ export const FEATURES = {
   mayaBank: "Maya and Bank: two more wallets, no new component.",
   split: "Split: pay one order across several methods.",
   tickets: "Save Ticket parks the order; the Tickets tab counts it.",
+  ticketList: "The tabs switch; Tickets lists parked orders.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -359,6 +360,15 @@ export const VERSIONS: Version[] = [
     what: "Save Ticket parks the current order as a ticket and clears the cart for the next customer. The Tickets badge now counts real tickets.",
     why: "A parked order keeps its own lines, moved out of the cart, not copied and edited in two places.",
     check: ["Save Ticket: the cart is empty, Tickets shows 1", "Save Ticket on an empty cart does nothing"],
+  },
+  {
+    id: "v35",
+    extends: "v34",
+    add: ["ticketList"],
+    title: "Tickets list",
+    what: "The tabs now switch sections. Tickets shows each parked order as a card: its lines and its total. Shifts and Receipts say there is nothing yet.",
+    why: "Which tab is open is the till's state, like the order's stage: one owner, and each section is just what that state renders.",
+    check: ["Tickets: one card per saved ticket, with its total", "Orders: the menu and cart, as you left them"],
   },
 ];
 
