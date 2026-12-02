@@ -1,0 +1,10 @@
+/* v02 · two boxes: the menu takes the space, the order keeps its width. */
+.till[data-f~="layout"] {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  min-height: 100vh;
+}
+.till[data-f~="layout"] > .menu,
+.till[data-f~="layout"] > .order {
+  outline: 1px dashed #999;
+}

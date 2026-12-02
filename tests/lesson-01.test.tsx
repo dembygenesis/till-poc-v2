@@ -8,4 +8,10 @@ describe("lesson 1 · the page", () => {
     renderVersion("v01");
     expect(screen.getByRole("heading", { name: "Till" })).toBeInTheDocument();
   });
+
+  it("success-v02-two-boxes-menu-and-order", () => {
+    renderVersion("v02");
+    expect(screen.getByRole("region", { name: "Menu" })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Order" })).toBeInTheDocument();
+  });
 });

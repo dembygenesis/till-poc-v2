@@ -7,6 +7,7 @@
 
 export const FEATURES = {
   page: "A page that says Till.",
+  layout: "Two boxes: the menu, and the order beside it.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -29,6 +30,15 @@ export const VERSIONS: Version[] = [
     what: "A page that says Till, and nothing else.",
     why: "Prove the app runs before designing anything: every later change is then the only thing that changed.",
     check: ["npm run dev shows Till", "the panel lists v01"],
+  },
+  {
+    id: "v02",
+    extends: "v01",
+    add: ["layout"],
+    title: "Layout boxes",
+    what: "Two boxes side by side: the menu takes the space, the order keeps a fixed width.",
+    why: "Decide where things go before how they look. Outlines make the boxes visible while they are empty.",
+    check: ["resize the window: the order box keeps its width", "the menu box takes the rest"],
   },
 ];
 
