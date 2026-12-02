@@ -1,0 +1,80 @@
+/* The lab's own chrome: the frame and the version panel. Never gated: it looks
+   the same in every version, so only the till changes between them. */
+.lab {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  min-height: 100vh;
+  margin: 0;
+}
+.lab-stage {
+  min-width: 0;
+}
+.lab-panel {
+  border-left: 1px solid #ddd;
+  background: #fafafa;
+  font: 13px/1.45 system-ui, sans-serif;
+  color: #333;
+  padding: 12px;
+  overflow-y: auto;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+.lab-panel header {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #777;
+  margin-bottom: 8px;
+}
+.lab-panel header span {
+  float: right;
+}
+.lab-panel ol,
+.lab-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lab-panel li[aria-current] > a {
+  color: #000;
+  font-weight: 600;
+}
+.lab-panel a {
+  display: block;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: #555;
+  text-decoration: none;
+}
+.lab-panel a:hover {
+  background: #eee;
+}
+.lab-detail {
+  margin: 4px 6px 10px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+}
+.lab-detail p {
+  margin: 0 0 6px;
+}
+.lab-empty {
+  color: #888;
+}
+
+/* On a phone the panel goes below the till, so the till keeps the full width
+   its own phone layout is built for. */
+@media (max-width: 768px) {
+  .lab {
+    grid-template-columns: 1fr;
+  }
+  .lab-panel {
+    position: static;
+    max-height: none;
+    border-left: none;
+    border-top: 1px solid #ddd;
+  }
+}
