@@ -1,5 +1,5 @@
 import { SESSION } from "@/data/session";
-import { useFeature } from "@/lab/features";
+import { Feature, useFeature } from "@/lab/features";
 import { peso } from "./money";
 import { lineName, total, useOrder } from "./order";
 
@@ -17,6 +17,9 @@ export function Cart() {
   return (
     <div className="cart">
       <h2>Order #{SESSION.order}</h2>
+      <Feature name="orderDetails">
+        <OrderDetails />
+      </Feature>
       {live ? <LiveLines /> : <SampleLines />}
       <div className="cart-total">
         <span>Total</span>
@@ -77,5 +80,20 @@ function LiveLines() {
         </li>
       ))}
     </ul>
+  );
+}
+
+// v21 · how the order is served and for whom. The email earns rewards.
+function OrderDetails() {
+  return (
+    <div className="order-details">
+      <select aria-label="Order type" defaultValue="Dine-in">
+        <option>Dine-in</option>
+        <option>Takeout</option>
+      </select>
+      <input aria-label="Table" placeholder="Table #" />
+      <input aria-label="Customer name" placeholder="Customer name" />
+      <input aria-label="Email (rewards)" placeholder="Email (rewards)" type="text" className="wide" />
+    </div>
   );
 }

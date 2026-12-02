@@ -26,6 +26,7 @@ export const FEATURES = {
   quantity: "\u2212 and + on each line; zero removes it.",
   total: "The total, computed from the lines.",
   find: "Search and chips filter the menu.",
+  orderDetails: "Order type, table, customer and rewards email.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -219,6 +220,15 @@ export const VERSIONS: Version[] = [
     what: "The search box and the chips now filter the grid. The menu owns the query and the category; the box and the chips only report changes.",
     why: "One owner for what is being looked for. The filter is computed from it, so the grid can never show a stale result.",
     check: ["Pastries shows 3 cards", "type tea under All: only Earl Grey Tea", "clear the search: everything is back"],
+  },
+  {
+    id: "v21",
+    extends: "v20",
+    add: ["orderDetails"],
+    title: "Order details",
+    what: "Under the order number: dine-in or takeout, the table, the customer's name, and an email for rewards.",
+    why: "Fields get labels a screen reader can read, even where the design shows only a placeholder.",
+    check: ["every field has a label, not only a placeholder", "the email field spans the panel's width"],
   },
 ];
 

@@ -52,4 +52,13 @@ describe("lesson 5 · it responds", () => {
       "Earl Grey Tea",
     ]);
   });
+
+  it("success-v21-the-order-says-dine-in-or-takeout-and-for-whom", () => {
+    renderVersion("v21");
+    const select = order().getByRole("combobox", { name: "Order type" });
+    expect(within(select).getAllByRole("option").map((o) => o.textContent)).toEqual(["Dine-in", "Takeout"]);
+    expect(order().getByRole("textbox", { name: "Table" })).toBeInTheDocument();
+    expect(order().getByRole("textbox", { name: "Customer name" })).toBeInTheDocument();
+    expect(order().getByRole("textbox", { name: "Email (rewards)" })).toBeInTheDocument();
+  });
 });
