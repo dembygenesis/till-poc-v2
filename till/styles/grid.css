@@ -1,0 +1,9 @@
+/* v10 · the grid: as many columns as fit, every card the same width. */
+.till[data-f~="grid"] .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+}
+.till[data-f~="grid"] .card {
+  width: auto;
+}

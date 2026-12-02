@@ -15,6 +15,7 @@ export const FEATURES = {
   depth: "Rounded corners and the soft raised shadow.",
   card: "One menu card, every value written into it.",
   cardData: "The same card, every value from one data object.",
+  grid: "Every menu item as a card, in a grid.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -109,6 +110,15 @@ export const VERSIONS: Version[] = [
     what: "The menu's data moves into data/menu.ts, and MenuCard takes one item as a prop. The screen looks the same.",
     why: "A card that reads data can show any item. The v08 card can only ever be a Matcha Latte.",
     check: ["change Matcha Latte's price in data/menu.ts: the card follows", "MenuCard has no name or price written in it"],
+  },
+  {
+    id: "v10",
+    extends: "v09",
+    add: ["grid"],
+    title: "The grid",
+    what: "tiles() turns the menu into one tile per thing to tap: sizes of a drink collapse into one card. A grid lays them out.",
+    why: "The list decides what to show, the grid decides where. Changing the menu never means touching the layout.",
+    check: ["13 cards, in the mockup's order", "narrow the window: columns drop, cards keep their width"],
   },
 ];
 

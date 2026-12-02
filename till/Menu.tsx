@@ -3,6 +3,7 @@
 import { MENU } from "@/data/menu";
 import { useFeature } from "@/lab/features";
 import { MenuCard } from "./MenuCard";
+import { tiles } from "./tiles";
 
 // v08 · one card, every value written into it. The next version takes the
 // values from data; this one stays so v08 still renders as it was.
@@ -19,6 +20,15 @@ function HardCodedCard() {
 export function Menu() {
   const card = useFeature("card");
   const fromData = useFeature("cardData");
+  const grid = useFeature("grid");
+  if (grid)
+    return (
+      <div className="menu-grid">
+        {tiles(MENU).map((t) => (
+          <MenuCard key={t.item.id} tile={t} />
+        ))}
+      </div>
+    );
   if (fromData) return <MenuCard tile={{ item: MENU[1], sizes: 1 }} />;
   if (card) return <HardCodedCard />;
   return <>Menu</>;

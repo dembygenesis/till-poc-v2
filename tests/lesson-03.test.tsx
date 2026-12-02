@@ -29,4 +29,20 @@ describe("lesson 3 · components", () => {
     );
     expect(screen.getByRole("button", { name: /Test Brew/ })).toHaveTextContent("₱999");
   });
+
+  it("success-v10-every-menu-item-once-in-the-mockups-order", () => {
+    renderVersion("v10");
+    const names = within(menu())
+      .getAllByRole("button")
+      .map((b) => b.querySelector(".card-name")?.textContent);
+    expect(names).toEqual([
+      "Matcha Latte", "Americano", "Croissant", "Flat White", "Banana Bread", "Iced Mocha", "Chicken Pesto",
+      "Blueberry Muffin", "Caramel Macchiato", "Tuna Melt", "Earl Grey Tea", "Extra Shot", "Lemon Soda",
+    ]);
+  });
+
+  it("error-v10-without-states-a-sold-out-card-is-still-a-plain-card", () => {
+    renderVersion("v10");
+    expect(within(menu()).getByRole("button", { name: /Blueberry Muffin/ })).not.toHaveTextContent("Sold out");
+  });
 });
