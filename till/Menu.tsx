@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
+
 import { MENU } from "@/data/menu";
 import { Feature, useFeature } from "@/lab/features";
-import { MenuCard } from "./MenuCard";
+import { MenuCard, type Tile } from "./MenuCard";
 import { CategoryChips } from "./CategoryChips";
 import { SearchBox } from "./SearchBox";
 import { tiles } from "./tiles";
@@ -19,30 +21,45 @@ function HardCodedCard() {
   );
 }
 
+// v20 · the menu owns what is being looked for, and only the menu: the search
+// box and the chips report changes, the grid shows the result.
 export function Menu() {
+  const find = useFeature("find");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const filter = find ? { query, category } : undefined;
   return (
     <>
       <Feature name="search">
-        <SearchBox />
+        {find ? <SearchBox value={query} onChange={setQuery} /> : <SearchBox />}
       </Feature>
       <Feature name="chips">
-        <CategoryChips />
+        {find ? <CategoryChips active={category} onPick={setCategory} /> : <CategoryChips />}
       </Feature>
-      <MenuItems />
+      <MenuItems filter={filter} />
     </>
   );
 }
 
-function MenuItems() {
+type Filter = { query: string; category: string };
+
+function matches(t: Tile, f: Filter): boolean {
+  const inCategory = f.category === "All" || t.item.category === f.category;
+  return inCategory && t.item.name.toLowerCase().includes(f.query.trim().toLowerCase());
+}
+
+function MenuItems({ filter }: { filter?: Filter }) {
   const card = useFeature("card");
   const fromData = useFeature("cardData");
   const grid = useFeature("grid");
   if (grid)
     return (
       <div className="menu-grid">
-        {tiles(MENU).map((t) => (
-          <MenuCard key={t.item.id} tile={t} />
-        ))}
+        {tiles(MENU)
+          .filter((t) => !filter || matches(t, filter))
+          .map((t) => (
+            <MenuCard key={t.item.id} tile={t} />
+          ))}
       </div>
     );
   if (fromData) return <MenuCard tile={{ item: MENU[1], sizes: 1 }} />;

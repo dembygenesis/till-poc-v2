@@ -25,6 +25,7 @@ export const FEATURES = {
   addToCart: "Tapping a card adds it to the order.",
   quantity: "\u2212 and + on each line; zero removes it.",
   total: "The total, computed from the lines.",
+  find: "Search and chips filter the menu.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -209,6 +210,15 @@ export const VERSIONS: Version[] = [
     what: "The total is the sum of each line's price times its quantity, computed every time the cart renders.",
     why: "Never store what you can compute. A total in its own state is a second copy of the lines, and one missed update makes them disagree.",
     check: ["add, change quantities, remove: the total is always right", "there is no useState for the total anywhere"],
+  },
+  {
+    id: "v20",
+    extends: "v19",
+    add: ["find"],
+    title: "Find",
+    what: "The search box and the chips now filter the grid. The menu owns the query and the category; the box and the chips only report changes.",
+    why: "One owner for what is being looked for. The filter is computed from it, so the grid can never show a stale result.",
+    check: ["Pastries shows 3 cards", "type tea under All: only Earl Grey Tea", "clear the search: everything is back"],
   },
 ];
 

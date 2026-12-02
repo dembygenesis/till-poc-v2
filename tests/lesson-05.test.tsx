@@ -38,4 +38,18 @@ describe("lesson 5 · it responds", () => {
     await user.click(menu().getByRole("button", { name: /Lemon Soda/ }));
     expect(order().getByTestId("total")).toHaveTextContent("₱435");
   });
+
+  it("success-v20-search-and-chips-filter-the-menu", async () => {
+    renderVersion("v20");
+    const user = userEvent.setup();
+    await user.click(menu().getByRole("button", { name: "Pastries" }));
+    expect(menu().getAllByRole("button", { name: /₱/ }).map((b) => b.querySelector(".card-name")?.textContent)).toEqual([
+      "Croissant", "Banana Bread", "Blueberry Muffin",
+    ]);
+    await user.click(menu().getByRole("button", { name: "All" }));
+    await user.type(menu().getByRole("searchbox", { name: "Search menu items" }), "tea");
+    expect(menu().getAllByRole("button", { name: /₱/ }).map((b) => b.querySelector(".card-name")?.textContent)).toEqual([
+      "Earl Grey Tea",
+    ]);
+  });
 });
