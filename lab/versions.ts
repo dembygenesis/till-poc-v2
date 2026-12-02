@@ -17,6 +17,7 @@ export const FEATURES = {
   cardData: "The same card, every value from one data object.",
   grid: "Every menu item as a card, in a grid.",
   states: "Cards show sold out, low stock and sizes.",
+  topBar: "The top bar: staff, order number, shift.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -129,6 +130,15 @@ export const VERSIONS: Version[] = [
     what: "A sold-out card is greyed and cannot be tapped, a card with 3 or fewer left warns, a drink with sizes says how many.",
     why: "A design is done when it handles the unhappy cases. The till that sells a sold-out muffin is the one the caf\u00e9 stops trusting.",
     check: ["Blueberry Muffin: greyed, says Sold out, tapping it does nothing", "Banana Bread: Low stock: 3 left", "Matcha Latte: 3 sizes"],
+  },
+  {
+    id: "v12",
+    extends: "v11",
+    add: ["topBar"],
+    title: "Top bar",
+    what: "A bar across the top: who is at the till, the open order, the shift. The grid gets a row for it.",
+    why: "The cashier checks who and which order before every sale. It goes where the eye starts: top left.",
+    check: ["the bar spans both columns", "the order number and shift read as quieter than the name"],
   },
 ];
 

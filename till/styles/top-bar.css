@@ -1,0 +1,22 @@
+/* v12 · the top bar spans both columns, above the menu and the order. */
+.till[data-f~="topBar"] {
+  grid-template-rows: auto 1fr;
+}
+.till[data-f~="topBar"] .top-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  box-shadow: 0 3px 8px var(--shadow-dark);
+}
+.till[data-f~="topBar"] .top-staff {
+  color: var(--text-primary);
+}
+.till[data-f~="topBar"] .top-order {
+  color: var(--text-muted);
+}
+.till[data-f~="topBar"] .top-shift {
+  color: var(--accent);
+  font-weight: 500;
+}
