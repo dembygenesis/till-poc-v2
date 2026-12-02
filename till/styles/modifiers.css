@@ -1,0 +1,79 @@
+/* v22 · the choices: a raised card over a dimmed page. */
+.till[data-f~="modifiers"] .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--text-primary) 35%, transparent);
+  z-index: 10;
+}
+.till[data-f~="modifiers"] .modal {
+  width: min(420px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+}
+.till[data-f~="modifiers"] .modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-4);
+}
+.till[data-f~="modifiers"] .modal-price {
+  color: var(--accent);
+  font-weight: 700;
+}
+.till[data-f~="modifiers"] .mod-group {
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.till[data-f~="modifiers"] .mod-group legend {
+  width: 100%;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+.till[data-f~="modifiers"] .mod-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.till[data-f~="modifiers"] .mod-option:has(input:checked) {
+  box-shadow: var(--shadow-inset);
+  color: var(--accent);
+  font-weight: 600;
+}
+.till[data-f~="modifiers"] .modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.till[data-f~="modifiers"] .modal-actions button {
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+  font: inherit;
+  cursor: pointer;
+}
+.till[data-f~="modifiers"] .modal-actions .primary {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}

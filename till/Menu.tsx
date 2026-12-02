@@ -5,6 +5,8 @@ import { useState } from "react";
 import { MENU } from "@/data/menu";
 import { Feature, useFeature } from "@/lab/features";
 import { MenuCard, type Tile } from "./MenuCard";
+import { ModifierModal } from "./ModifierModal";
+import { useOrder } from "./order";
 import { CategoryChips } from "./CategoryChips";
 import { SearchBox } from "./SearchBox";
 import { tiles } from "./tiles";
@@ -49,6 +51,9 @@ function matches(t: Tile, f: Filter): boolean {
 }
 
 function MenuItems({ filter }: { filter?: Filter }) {
+  const choices = useFeature("modifiers");
+  const order = useOrder();
+  const [picking, setPicking] = useState<Tile | null>(null);
   const card = useFeature("card");
   const fromData = useFeature("cardData");
   const grid = useFeature("grid");
@@ -58,8 +63,18 @@ function MenuItems({ filter }: { filter?: Filter }) {
         {tiles(MENU)
           .filter((t) => !filter || matches(t, filter))
           .map((t) => (
-            <MenuCard key={t.item.id} tile={t} />
+            <MenuCard key={t.item.id} tile={t} onTap={choices ? setPicking : undefined} />
           ))}
+        {picking && order && (
+          <ModifierModal
+            item={picking.item}
+            onClose={() => setPicking(null)}
+            onAdd={(item) => {
+              order.dispatch({ type: "add", item });
+              setPicking(null);
+            }}
+          />
+        )}
       </div>
     );
   if (fromData) return <MenuCard tile={{ item: MENU[1], sizes: 1 }} />;

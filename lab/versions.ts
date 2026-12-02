@@ -27,6 +27,7 @@ export const FEATURES = {
   total: "The total, computed from the lines.",
   find: "Search and chips filter the menu.",
   orderDetails: "Order type, table, customer and rewards email.",
+  modifiers: "Tapping an item opens its choices: size, milk, add-ons.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -229,6 +230,15 @@ export const VERSIONS: Version[] = [
     what: "Under the order number: dine-in or takeout, the table, the customer's name, and an email for rewards.",
     why: "Fields get labels a screen reader can read, even where the design shows only a placeholder.",
     check: ["every field has a label, not only a placeholder", "the email field spans the panel's width"],
+  },
+  {
+    id: "v22",
+    extends: "v21",
+    add: ["modifiers"],
+    title: "Modifier modal",
+    what: "Tapping a card opens its choices instead of adding straight away: the size, then each modifier group that applies. Add to Order adds the chosen size; Escape, Cancel or a click outside closes it.",
+    why: "A dialog must close three ways and must not lose the page behind it. The choices do not reach the order yet: that is v24.",
+    check: ["Escape closes it, nothing added", "focus starts inside the dialog", "pick Large: the line says Matcha Latte (Large)"],
   },
 ];
 

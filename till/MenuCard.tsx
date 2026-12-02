@@ -14,7 +14,8 @@ const LOW_STOCK = 3;
 
 // v09 · the card from v08, with every value taken from the data.
 // v11 · and its state: sold out (cannot be tapped), low stock, sizes.
-export function MenuCard({ tile }: { tile: Tile }) {
+// v22 · given onTap, a tap opens the choices instead of adding straight away.
+export function MenuCard({ tile, onTap }: { tile: Tile; onTap?: (tile: Tile) => void }) {
   const { item, sizes } = tile;
   const states = useFeature("states");
   const adds = useFeature("addToCart");
@@ -27,7 +28,7 @@ export function MenuCard({ tile }: { tile: Tile }) {
       type="button"
       className={soldOut ? "card card-sold-out" : "card"}
       disabled={soldOut}
-      onClick={adds && order ? () => order.dispatch({ type: "add", item }) : undefined}
+      onClick={onTap ? () => onTap(tile) : adds && order ? () => order.dispatch({ type: "add", item }) : undefined}
     >
       <span className={item.image ? "card-thumb card-thumb-image" : "card-thumb"} style={swatch} aria-hidden>
         {!item.image && item.name[0]}
