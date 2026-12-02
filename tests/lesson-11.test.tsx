@@ -39,4 +39,18 @@ describe("lesson 11 · receipts", () => {
     expect(detail.getByTestId("receipt-tendered")).toHaveTextContent("₱200");
     expect(detail.getByTestId("receipt-change")).toHaveTextContent("₱30");
   });
+
+  it("success-v39-print-asks-for-a-printer-once-then-sends", async () => {
+    const user = await sell("v39");
+    await user.click(screen.getByRole("button", { name: "View TXN-00042" }));
+    await user.click(screen.getByRole("button", { name: "Print" }));
+    const setup = within(screen.getByRole("dialog", { name: "Printer setup" }));
+    await user.type(setup.getByRole("textbox", { name: "Printer name" }), "Counter");
+    await user.click(setup.getByRole("radio", { name: "Network" }));
+    expect(setup.getByRole("button", { name: "Save" })).toBeDisabled();
+    await user.type(setup.getByRole("textbox", { name: "IP address" }), "192.168.1.50");
+    await user.click(setup.getByRole("button", { name: "Save" }));
+    await user.click(screen.getByRole("button", { name: "Print" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Sent to Counter");
+  });
 });

@@ -43,6 +43,7 @@ import "./styles/tickets.css";
 import "./styles/reopen.css";
 import "./styles/receipts.css";
 import "./styles/receipt-detail.css";
+import "./styles/printer.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].

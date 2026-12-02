@@ -44,6 +44,7 @@ export const FEATURES = {
   reopen: "Reopen a ticket: back into the cart, off the list.",
   receipts: "Every completed sale is listed under Receipts.",
   receiptDetail: "A receipt in full: lines, total, payment, change.",
+  printer: "Print a receipt; set the printer up the first time.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -399,6 +400,15 @@ export const VERSIONS: Version[] = [
     what: "View opens a receipt: each line with its choices and the price it sold for, the total, how it was paid, the tendered amount and the change.",
     why: "Every number on it is the one recorded at the sale, never recomputed: recomputing would use today's menu, not the sale's.",
     check: ["the numbers match what the completed-order dialog showed", "Escape closes it"],
+  },
+  {
+    id: "v39",
+    extends: "v38",
+    add: ["printer"],
+    title: "Printer setup",
+    what: "Print on a receipt sends it to the device's printer. The first time there is none, so Printer setup asks for a name, the paper width and the connection; a network printer also needs its IP.",
+    why: "Ask only when needed, and only what is needed: the IP field appears for a network printer, and Save waits until the setup is complete.",
+    check: ["first Print: the setup opens", "Network: an IP field appears; Save waits for it", "second Print: Sent to <name>"],
   },
 ];
 

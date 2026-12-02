@@ -1,0 +1,14 @@
+/* v39 · printing: the setup reuses the modal's look; a sent receipt says so. */
+.till[data-f~="printer"] .print-status {
+  margin-top: var(--space-3);
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.till[data-f~="printer"] .modal .pay-amount {
+  margin-bottom: var(--space-4);
+}
+.till[data-f~="printer"] .modal-actions .primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

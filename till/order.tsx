@@ -63,7 +63,12 @@ type Order = {
   saveTicket: () => void;
   reopen: (id: number) => void;
   receipts: Receipt[];
+  printer: Printer | null;
+  setPrinter: (p: Printer) => void;
 };
+
+// v39 · the receipt printer, set up once for the device.
+export type Printer = { name: string; paper: "58mm" | "80mm"; connection: "USB" | "Network"; ip: string };
 
 // v37 · a finished sale on record. Its lines are written down as they were
 // sold, prices included: a receipt must not change when the menu does.
@@ -86,6 +91,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [nextTicket, setNextTicket] = useState(1);
   const [receipts, setReceipts] = useState<Receipt[]>([]);
+  const [printer, setPrinter] = useState<Printer | null>(null);
   const complete = (s: Sale) => {
     setSale(s);
     const sold = lines.map((l) => ({ key: l.key, name: lineName(l.item), note: lineNote(l), qty: l.qty, price: linePrice(l) }));
@@ -111,7 +117,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     setSale(null);
   };
   return (
-    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts }}>
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen, receipts, printer, setPrinter }}>
       {children}
     </OrderContext>
   );
