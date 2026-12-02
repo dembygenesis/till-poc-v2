@@ -18,7 +18,8 @@ export type Action =
   | { type: "add"; item: MenuItem; options?: Option[] }
   | { type: "more"; key: string }
   | { type: "less"; key: string }
-  | { type: "clear" };
+  | { type: "clear" }
+  | { type: "load"; lines: Line[] };
 
 function reduce(lines: Line[], action: Action): Line[] {
   switch (action.type) {
@@ -38,6 +39,8 @@ function reduce(lines: Line[], action: Action): Line[] {
         .filter((l) => l.qty > 0);
     case "clear":
       return [];
+    case "load":
+      return action.lines;
   }
 }
 
@@ -55,7 +58,12 @@ type Order = {
   sale: Sale | null;
   complete: (sale: Sale) => void;
   newOrder: () => void;
+  tickets: Ticket[];
+  saveTicket: () => void;
 };
+
+// v34 · a parked order: its lines, kept aside until it is reopened.
+export type Ticket = { id: number; lines: Line[] };
 
 const OrderContext = createContext<Order | null>(null);
 
@@ -63,14 +71,24 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   const [lines, dispatch] = useReducer(reduce, []);
   const [stage, setStage] = useState<Stage>("cart");
   const [sale, setSale] = useState<Sale | null>(null);
+  const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [nextTicket, setNextTicket] = useState(1);
   const complete = (s: Sale) => setSale(s);
+  const saveTicket = () => {
+    if (lines.length === 0) return;
+    setTickets((t) => [...t, { id: nextTicket, lines }]);
+    setNextTicket((n) => n + 1);
+    dispatch({ type: "clear" });
+  };
   const newOrder = () => {
     dispatch({ type: "clear" });
     setStage("cart");
     setSale(null);
   };
   return (
-    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder }}>{children}</OrderContext>
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket }}>
+      {children}
+    </OrderContext>
   );
 }
 

@@ -13,6 +13,7 @@ const SAMPLE = [
 export function Cart() {
   const live = useFeature("addToCart");
   const pays = useFeature("payment");
+  const parks = useFeature("tickets");
   const order = useOrder();
   const computed = useFeature("total");
   const lines = order?.lines ?? [];
@@ -28,7 +29,9 @@ export function Cart() {
         <span data-testid="total">{computed ? peso(total(lines)) : live ? "—" : peso(425)}</span>
       </div>
       <div className="cart-actions">
-        <button type="button">Save Ticket</button>
+        <button type="button" onClick={parks && order ? order.saveTicket : undefined}>
+          Save Ticket
+        </button>
         <button
           type="button"
           className="primary"

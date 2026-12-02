@@ -39,6 +39,7 @@ export const FEATURES = {
   gcash: "GCash: a QR to scan and a confirm.",
   mayaBank: "Maya and Bank: two more wallets, no new component.",
   split: "Split: pay one order across several methods.",
+  tickets: "Save Ticket parks the order; the Tickets tab counts it.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -349,6 +350,15 @@ export const VERSIONS: Version[] = [
     what: "Split takes a part from each method. What is left is computed as the parts are typed; Complete Split Payment waits until the order is covered.",
     why: "Remaining = total minus the parts, every render. The same rule as the order total and the change: derive it, never store it.",
     check: ["\u20b1100 cash on \u20b1170: Remaining \u20b170", "add \u20b170 GCash: Covered, Complete enabled"],
+  },
+  {
+    id: "v34",
+    extends: "v33",
+    add: ["tickets"],
+    title: "Save ticket",
+    what: "Save Ticket parks the current order as a ticket and clears the cart for the next customer. The Tickets badge now counts real tickets.",
+    why: "A parked order keeps its own lines, moved out of the cart, not copied and edited in two places.",
+    check: ["Save Ticket: the cart is empty, Tickets shows 1", "Save Ticket on an empty cart does nothing"],
   },
 ];
 
