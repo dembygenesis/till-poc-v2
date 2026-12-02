@@ -49,4 +49,20 @@ describe("lesson 12 · shifts", () => {
     await user.click(close.getByRole("button", { name: "Close Shift" }));
     expect(screen.getByRole("banner")).toHaveTextContent("Shift: Closed");
   });
+
+  it("error-v42-a-wrong-pin-does-not-open-the-close", async () => {
+    const user = await sellThenShifts("v42");
+    await user.click(shifts().getByRole("button", { name: "Close Shift" }));
+    const ask = within(screen.getByRole("dialog", { name: "Admin PIN" }));
+    await user.type(ask.getByLabelText("PIN"), "0000");
+    await user.click(ask.getByRole("button", { name: "Continue" }));
+    expect(ask.getByRole("alert")).toHaveTextContent("Wrong PIN");
+    expect(screen.queryByRole("dialog", { name: "Close shift" })).not.toBeInTheDocument();
+  });
+
+  it("success-v42-the-right-pin-opens-the-close", async () => {
+    const user = await sellThenShifts("v42");
+    const close = await closeWith(user, "1170", "1234");
+    expect(close.getByTestId("cash-difference")).toHaveTextContent("Exact");
+  });
 });

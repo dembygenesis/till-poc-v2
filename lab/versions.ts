@@ -47,6 +47,7 @@ export const FEATURES = {
   printer: "Print a receipt; set the printer up the first time.",
   shift: "The Shifts tab: opening cash, sales, expected cash.",
   closeShift: "Close the shift: count the drawer, see the difference.",
+  pin: "An admin PIN before closing the shift.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -429,6 +430,15 @@ export const VERSIONS: Version[] = [
     what: "Close Shift asks for the counted cash and shows it against the expected cash: over, short, or exact. Closing ends the shift, and the top bar says Shift: Closed.",
     why: "The difference is the point of closing, so it is computed in front of the cashier, never typed in: a typed difference is whatever someone says it is.",
     check: ["counted \u20b11,150 against \u20b11,170: \u20b120 short", "after closing: Shift: Closed in the top bar"],
+  },
+  {
+    id: "v42",
+    extends: "v41",
+    add: ["pin"],
+    title: "Admin PIN",
+    what: "Close Shift asks for the admin PIN first. A wrong PIN says Wrong PIN and goes no further; the right one opens the close.",
+    why: "Gate the action, not the page: the cashier sees the shift, only an admin closes it. Here the PIN is in the code; a real till checks it on the server.",
+    check: ["0000: Wrong PIN, no close dialog", "1234: the close dialog opens"],
   },
 ];
 

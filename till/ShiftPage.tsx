@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useFeature } from "@/lab/features";
 import { CloseShift } from "./CloseShift";
+import { PinPrompt } from "./PinPrompt";
 import { peso } from "./money";
 import { expectedCash, shiftReceipts, useOrder } from "./order";
 
@@ -12,6 +13,8 @@ export function ShiftPage() {
   const order = useOrder();
   const closes = useFeature("closeShift");
   const [closing, setClosing] = useState(false);
+  const guarded = useFeature("pin");
+  const [asking, setAsking] = useState(false);
   if (!order) return null;
   const { shift } = order;
   const sales = shiftReceipts(order.receipts, shift);
@@ -37,12 +40,21 @@ export function ShiftPage() {
           <span data-testid="expected-cash">{peso(expected)}</span>
         </p>
         {closes && shift.open && (
-          <button type="button" className="primary complete" onClick={() => setClosing(true)}>
+          <button type="button" className="primary complete" onClick={() => (guarded ? setAsking(true) : setClosing(true))}>
             Close Shift
           </button>
         )}
         {closes && !shift.open && <p className="shift-closed">Shift closed.</p>}
       </article>
+      {asking && (
+        <PinPrompt
+          onPass={() => {
+            setAsking(false);
+            setClosing(true);
+          }}
+          onCancel={() => setAsking(false)}
+        />
+      )}
       {closing && (
         <CloseShift
           expected={expected}

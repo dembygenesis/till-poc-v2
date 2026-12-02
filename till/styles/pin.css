@@ -1,0 +1,13 @@
+/* v42 · the PIN prompt: a small dialog; a wrong PIN shows in red. */
+.till[data-f~="pin"] .pin {
+  width: min(320px, 92vw);
+}
+.till[data-f~="pin"] .pin input {
+  letter-spacing: 8px;
+  text-align: center;
+}
+.till[data-f~="pin"] .pin-wrong {
+  margin-bottom: var(--space-3);
+  color: var(--danger);
+  font-weight: 600;
+}
