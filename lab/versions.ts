@@ -38,6 +38,7 @@ export const FEATURES = {
   phone: "The phone layout: one column, the order as a sheet.",
   gcash: "GCash: a QR to scan and a confirm.",
   mayaBank: "Maya and Bank: two more wallets, no new component.",
+  split: "Split: pay one order across several methods.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -339,6 +340,15 @@ export const VERSIONS: Version[] = [
     what: "Maya and Bank join the methods. Both reuse the GCash view: the only change is two names in the list.",
     why: "Three wallets, one component. When the second one arrived, it went into a list and a prop, not into a copy of the first.",
     check: ["Maya and Bank show their own QR label and confirm", "the diff for this version is one line in useMethods"],
+  },
+  {
+    id: "v33",
+    extends: "v32",
+    add: ["split"],
+    title: "Split",
+    what: "Split takes a part from each method. What is left is computed as the parts are typed; Complete Split Payment waits until the order is covered.",
+    why: "Remaining = total minus the parts, every render. The same rule as the order total and the change: derive it, never store it.",
+    check: ["\u20b1100 cash on \u20b1170: Remaining \u20b170", "add \u20b170 GCash: Covered, Complete enabled"],
   },
 ];
 

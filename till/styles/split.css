@@ -1,0 +1,19 @@
+/* v33 · split: one field per method, and what is left, red until covered. */
+.till[data-f~="split"] .split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.till[data-f~="split"] .split .pay-amount {
+  justify-content: space-between;
+}
+.till[data-f~="split"] .split-remaining {
+  margin: var(--space-2) 0;
+  color: var(--danger);
+  font-weight: 600;
+  text-align: right;
+}
+.till[data-f~="split"] .split-remaining.covered {
+  color: var(--accent);
+}

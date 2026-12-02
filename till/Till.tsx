@@ -36,6 +36,7 @@ import "./styles/completed.css";
 import "./styles/themes.css";
 import "./styles/phone.css";
 import "./styles/gcash.css";
+import "./styles/split.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].

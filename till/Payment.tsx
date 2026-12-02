@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useFeature } from "@/lab/features";
 import { lineName, linePrice, total, useOrder } from "./order";
 import { peso } from "./money";
+import { SplitPay } from "./SplitPay";
 import { Wallet } from "./Wallet";
 
 // v25 · paying for the order: it replaces the cart in the same panel, and Back
@@ -71,7 +72,8 @@ export function Payment() {
         </>
       )}
       {settles && method === "Cash" && <Settle due={due} tendered={Number(tendered) || 0} />}
-      {method !== "Cash" && <Wallet name={method} due={due} />}
+      {method === "Split" && <SplitPay due={due} methods={methods.filter((m) => m !== "Split")} />}
+      {method !== "Cash" && method !== "Split" && <Wallet name={method} due={due} />}
     </div>
   );
 }
@@ -117,5 +119,6 @@ function Settle({ due, tendered }: { due: number; tendered: number }) {
 function useMethods(): string[] {
   const gcash = useFeature("gcash");
   const more = useFeature("mayaBank");
-  return ["Cash", ...(gcash ? ["GCash"] : []), ...(more ? ["Maya", "Bank"] : [])];
+  const split = useFeature("split");
+  return ["Cash", ...(gcash ? ["GCash"] : []), ...(more ? ["Maya", "Bank"] : []), ...(split ? ["Split"] : [])];
 }
