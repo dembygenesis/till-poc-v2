@@ -24,4 +24,11 @@ describe("lesson 4 · placing them", () => {
     const menu = screen.getByRole("region", { name: "Menu" });
     expect(within(menu).getByRole("searchbox", { name: "Search menu items" })).toBeInTheDocument();
   });
+
+  it("success-v15-category-chips-all-first-and-pressed", () => {
+    renderVersion("v15");
+    const chips = within(screen.getByRole("group", { name: "Categories" })).getAllByRole("button");
+    expect(chips.map((c) => c.textContent)).toEqual(["All", "Coffee", "Non-Coffee", "Pastries", "Meals", "Add-Ons"]);
+    expect(chips[0]).toHaveAttribute("aria-pressed", "true");
+  });
 });

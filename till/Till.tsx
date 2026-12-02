@@ -17,6 +17,7 @@ import "./styles/states.css";
 import "./styles/top-bar.css";
 import "./styles/tabs.css";
 import "./styles/search.css";
+import "./styles/chips.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].

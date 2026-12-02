@@ -20,6 +20,7 @@ export const FEATURES = {
   topBar: "The top bar: staff, order number, shift.",
   tabs: "Tabs: Orders, Tickets, Shifts, Receipts.",
   search: "A search box above the menu.",
+  chips: "Category chips: All, Coffee, Non-Coffee, Pastries, Meals, Add-Ons.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -159,6 +160,15 @@ export const VERSIONS: Version[] = [
     what: "A search box above the cards, pressed into the page. Typing does nothing yet.",
     why: "Look before behaviour: the box gets its place and its look now, and its job in v20, so each change is one thing.",
     check: ["it looks pressed in, the cards look raised", "tab reaches it before the first card"],
+  },
+  {
+    id: "v15",
+    extends: "v14",
+    add: ["chips"],
+    title: "Category chips",
+    what: "A row of chips under the search box: All, then each category from the data. All is pressed.",
+    why: "The chips come from CATEGORIES in the data, so a new category is one line there, not a new button here.",
+    check: ["All looks pressed", "add a category to CATEGORIES: a chip appears"],
   },
 ];
 

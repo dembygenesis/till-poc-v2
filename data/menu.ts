@@ -33,3 +33,6 @@ export const MENU: MenuItem[] = [
 
 // The size each group's card shows and opens with.
 export const GROUP_DEFAULT: Record<number, number> = { 1: 2, 2: 4 };
+
+// The order the category chips show in, after All.
+export const CATEGORIES = ["Coffee", "Non-Coffee", "Pastries", "Meals", "Add-Ons"];

@@ -3,6 +3,7 @@
 import { MENU } from "@/data/menu";
 import { Feature, useFeature } from "@/lab/features";
 import { MenuCard } from "./MenuCard";
+import { CategoryChips } from "./CategoryChips";
 import { SearchBox } from "./SearchBox";
 import { tiles } from "./tiles";
 
@@ -23,6 +24,9 @@ export function Menu() {
     <>
       <Feature name="search">
         <SearchBox />
+      </Feature>
+      <Feature name="chips">
+        <CategoryChips />
       </Feature>
       <MenuItems />
     </>
