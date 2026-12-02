@@ -41,6 +41,7 @@ export const FEATURES = {
   split: "Split: pay one order across several methods.",
   tickets: "Save Ticket parks the order; the Tickets tab counts it.",
   ticketList: "The tabs switch; Tickets lists parked orders.",
+  reopen: "Reopen a ticket: back into the cart, off the list.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -369,6 +370,15 @@ export const VERSIONS: Version[] = [
     what: "The tabs now switch sections. Tickets shows each parked order as a card: its lines and its total. Shifts and Receipts say there is nothing yet.",
     why: "Which tab is open is the till's state, like the order's stage: one owner, and each section is just what that state renders.",
     check: ["Tickets: one card per saved ticket, with its total", "Orders: the menu and cart, as you left them"],
+  },
+  {
+    id: "v36",
+    extends: "v35",
+    add: ["reopen"],
+    title: "Reopen",
+    what: "Each ticket gets Reopen: its lines go back into the cart, it leaves the list, and the till returns to Orders. It waits while the cart has an order in it.",
+    why: "A ticket is parked or being served, never both: reopening moves it, so there is never a copy to fall out of step.",
+    check: ["Reopen: the lines are back, the Tickets badge drops", "with an order in the cart, Reopen is disabled and says why"],
   },
 ];
 

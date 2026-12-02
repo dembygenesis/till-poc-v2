@@ -1,0 +1,18 @@
+/* v36 · Reopen sits under the ticket's lines; disabled while the cart is busy. */
+.till[data-f~="reopen"] .ticket-reopen {
+  width: 100%;
+  margin-top: var(--space-3);
+  padding: var(--space-2);
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+  font: inherit;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.till[data-f~="reopen"] .ticket-reopen:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

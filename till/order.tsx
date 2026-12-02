@@ -60,6 +60,7 @@ type Order = {
   newOrder: () => void;
   tickets: Ticket[];
   saveTicket: () => void;
+  reopen: (id: number) => void;
 };
 
 // v34 · a parked order: its lines, kept aside until it is reopened.
@@ -80,13 +81,21 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     setNextTicket((n) => n + 1);
     dispatch({ type: "clear" });
   };
+  // v36 · a ticket goes back into an empty cart and leaves the list: it is
+  // either parked or being served, never both.
+  const reopen = (id: number) => {
+    const ticket = tickets.find((t) => t.id === id);
+    if (!ticket || lines.length > 0) return;
+    dispatch({ type: "load", lines: ticket.lines });
+    setTickets((all) => all.filter((t) => t.id !== id));
+  };
   const newOrder = () => {
     dispatch({ type: "clear" });
     setStage("cart");
     setSale(null);
   };
   return (
-    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket }}>
+    <OrderContext value={{ lines, dispatch, stage, setStage, sale, complete, newOrder, tickets, saveTicket, reopen }}>
       {children}
     </OrderContext>
   );

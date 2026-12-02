@@ -39,6 +39,7 @@ import "./styles/phone.css";
 import "./styles/gcash.css";
 import "./styles/split.css";
 import "./styles/tickets.css";
+import "./styles/reopen.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
@@ -80,7 +81,7 @@ export function Till() {
             </>
           ) : (
             <section className="tab-page" aria-label={tab}>
-              {tab === "Tickets" ? <TicketList /> : <p className="tab-empty">Nothing here yet.</p>}
+              {tab === "Tickets" ? <TicketList onReopened={() => setTab("Orders")} /> : <p className="tab-empty">Nothing here yet.</p>}
             </section>
           )}
           {phone && <PhoneOrderButton open={orderOpen} onToggle={() => setOrderOpen((o) => !o)} />}

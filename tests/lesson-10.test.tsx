@@ -33,4 +33,13 @@ describe("lesson 10 · tickets", () => {
     expect(ticket).toHaveTextContent("Croissant");
     expect(ticket).toHaveTextContent("₱170");
   });
+
+  it("success-v36-reopening-a-ticket-puts-it-back-in-the-cart", async () => {
+    const user = await park("v36");
+    await user.click(tab("Tickets"));
+    await user.click(screen.getByRole("button", { name: "Reopen Ticket #1" }));
+    expect(tab("Orders")).toHaveAttribute("aria-selected", "true");
+    expect(order().getAllByRole("listitem")[0]).toHaveTextContent("Croissant");
+    expect(tab("Tickets")).not.toHaveTextContent(/\d/);
+  });
 });
