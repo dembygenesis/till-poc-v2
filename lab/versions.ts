@@ -32,6 +32,7 @@ export const FEATURES = {
   lineMods: "The choices go on the order line and into its price.",
   payment: "Checkout swaps the cart for the payment panel.",
   cash: "Cash: an amount tendered, or a quick amount.",
+  change: "Change or short, and Complete waits for enough.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -279,6 +280,15 @@ export const VERSIONS: Version[] = [
     what: "Cash is the payment method. The cashier types the amount handed over, or taps a quick amount: the exact total, then the next round 50 and 100.",
     why: "Quick amounts are computed from the total, so they are always the notes a customer would hand over for this order, never a fixed list.",
     check: ["a \u20b1170 order offers \u20b1170 and \u20b1200", "tapping a quick amount fills the field"],
+  },
+  {
+    id: "v27",
+    extends: "v26",
+    add: ["change"],
+    title: "Change or short",
+    what: "Below the amount: what was tendered, and the change, or how much is still short in red. Complete Order stays disabled while the money is short.",
+    why: "Change is computed from the total and the amount, never typed. A disabled button is the rule made visible: a short sale cannot complete.",
+    check: ["\u20b1100 on a \u20b1170 order: \u20b170 short, Complete disabled", "\u20b1200: \u20b130 change, Complete enabled"],
   },
 ];
 

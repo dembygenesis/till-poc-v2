@@ -1,0 +1,36 @@
+/* v27 · the settle box sits at the bottom; short is red, Complete waits. */
+.till[data-f~="change"] .settle {
+  margin-top: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-inset);
+}
+.till[data-f~="change"] .settle p {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-small);
+}
+.till[data-f~="change"] .settle-change {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--text-primary);
+  font-size: var(--fs-title) !important;
+  font-weight: 700;
+}
+.till[data-f~="change"] .settle-change.short {
+  color: var(--danger);
+}
+.till[data-f~="change"] .complete {
+  width: 100%;
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.till[data-f~="change"] .complete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

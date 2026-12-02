@@ -10,6 +10,7 @@ import { peso } from "./money";
 export function Payment() {
   const order = useOrder();
   const cash = useFeature("cash");
+  const settles = useFeature("change");
   const [tendered, setTendered] = useState("");
   if (!order) return null;
   const due = total(order.lines);
@@ -62,6 +63,7 @@ export function Payment() {
           </div>
         </>
       )}
+      {settles && <Settle due={due} tendered={Number(tendered) || 0} />}
     </div>
   );
 }
@@ -71,4 +73,26 @@ export function Payment() {
 export function quickAmounts(due: number): number[] {
   const up = (step: number) => Math.ceil(due / step) * step;
   return [...new Set([due, up(50), up(100)])];
+}
+
+// v27 · what is left between the money and the total, computed from both.
+// Short is shown in red, and Complete waits until there is enough.
+function Settle({ due, tendered }: { due: number; tendered: number }) {
+  const diff = tendered - due;
+  const short = diff < 0;
+  return (
+    <div className="settle">
+      <p>
+        <span>Tendered</span>
+        <span>{peso(tendered)}</span>
+      </p>
+      <p className={short ? "settle-change short" : "settle-change"}>
+        <span>Change</span>
+        <span data-testid="change">{short ? `${peso(-diff)} short` : peso(diff)}</span>
+      </p>
+      <button type="button" className="primary complete" disabled={short}>
+        Complete Order · {peso(due)}
+      </button>
+    </div>
+  );
 }

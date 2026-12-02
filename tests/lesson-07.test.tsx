@@ -32,4 +32,16 @@ describe("lesson 7 · payment", () => {
     await user.click(order().getByRole("button", { name: "₱200" }));
     expect(order().getByRole("spinbutton", { name: "Amount tendered" })).toHaveValue(200);
   });
+
+  it("success-v27-change-or-short-and-complete-waits-for-enough", async () => {
+    const user = await checkout("v27");
+    const amount = order().getByRole("spinbutton", { name: "Amount tendered" });
+    await user.type(amount, "100");
+    expect(order().getByTestId("change")).toHaveTextContent("₱70 short");
+    expect(order().getByRole("button", { name: /Complete Order/ })).toBeDisabled();
+    await user.clear(amount);
+    await user.type(amount, "200");
+    expect(order().getByTestId("change")).toHaveTextContent("₱30");
+    expect(order().getByRole("button", { name: /Complete Order/ })).toBeEnabled();
+  });
 });
