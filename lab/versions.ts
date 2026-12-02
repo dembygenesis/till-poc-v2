@@ -14,6 +14,7 @@ export const FEATURES = {
   spacing: "One spacing scale: 4, 8, 12, 16, 24.",
   depth: "Rounded corners and the soft raised shadow.",
   card: "One menu card, every value written into it.",
+  cardData: "The same card, every value from one data object.",
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;
@@ -99,6 +100,15 @@ export const VERSIONS: Version[] = [
     what: "A single menu card in the menu box: thumbnail, name, price. Every value is written straight into it.",
     why: "Get one card looking right before there are thirteen. A wrong shadow fixed once is fixed everywhere later.",
     check: ["it looks like the mockup's Matcha Latte card", "it is a button: tab reaches it"],
+  },
+  {
+    id: "v09",
+    extends: "v08",
+    add: ["cardData"],
+    title: "Card from data",
+    what: "The menu's data moves into data/menu.ts, and MenuCard takes one item as a prop. The screen looks the same.",
+    why: "A card that reads data can show any item. The v08 card can only ever be a Matcha Latte.",
+    check: ["change Matcha Latte's price in data/menu.ts: the card follows", "MenuCard has no name or price written in it"],
   },
 ];
 

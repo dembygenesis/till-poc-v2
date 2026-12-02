@@ -1,0 +1,16 @@
+/* v09 · thumbnails from the data: a photo-like gradient, or the item's letter. */
+.till[data-f~="cardData"] .card-thumb {
+  display: grid;
+  place-items: center;
+  color: var(--bg);
+  font-weight: 700;
+  font-size: var(--fs-title);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--swatch) 70%, var(--bg)), var(--swatch));
+}
+.till[data-f~="cardData"] .card-thumb-image {
+  background: radial-gradient(
+    circle at 40% 35%,
+    color-mix(in srgb, var(--swatch) 65%, var(--shadow-light)),
+    color-mix(in srgb, var(--swatch) 75%, var(--text-primary))
+  );
+}

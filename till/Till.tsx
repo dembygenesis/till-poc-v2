@@ -9,6 +9,7 @@ import "./styles/font.css";
 import "./styles/spacing.css";
 import "./styles/depth.css";
 import "./styles/card.css";
+import "./styles/card-data.css";
 
 // The till itself: what the learner builds, one version at a time. data-f holds
 // the version's features, so CSS can be gated with [data-f~="name"].
